@@ -1,0 +1,20 @@
+<div class="bank">
+  <div class="total">{{ format(total()) }} FLOPPIES</div>
+  {{ speed().toFixed(1) }} per second = {{ format(total() * 1.44) }} MB of nothing
+  <button type="button" class="big" aria-label="Make a floppy" (click)="click()">
+    <retro-sprite name="disk" [scale]="12" />
+  </button>
+</div>
+<div class="helpers">
+  @for (helper of helpers; track helper.id) {
+    <button txButton severity="secondary" [disabled]="total() < price(helper)" (click)="hire(helper)">
+      <span class="row">
+        <retro-sprite [name]="helper.sprite" [scale]="2" />
+        <span class="name"
+          >{{ helper.name }} ×{{ owned()[helper.id] ?? 0 }}<small>{{ helper.about }}</small></span
+        >
+        <span class="price">{{ format(price(helper)) }}</span>
+      </span>
+    </button>
+  }
+</div>

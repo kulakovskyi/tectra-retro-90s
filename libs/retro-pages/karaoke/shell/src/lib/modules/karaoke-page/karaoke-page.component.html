@@ -1,0 +1,31 @@
+<h2><retro-sprite name="microphone" /> KARAOKE <retro-sprite name="microphone" /></h2>
+<div class="stage">
+  <div class="lamps" aria-hidden="true"></div>
+  <div class="song">Kevin and the Duct Tape Boys — “My Modem”</div>
+  <div class="line">
+    @for (word of current().words; track $index) {
+      <span [class.sung]="playing() && $index <= syllable()">
+        @if (playing() && $index === syllable()) {
+          <i class="ball" aria-hidden="true"></i>
+        }
+        {{ word }}
+      </span>
+    }
+  </div>
+  <div class="next">{{ following() }}</div>
+  <div class="band" [class.rock]="playing()" aria-hidden="true">
+    <retro-sprite name="joker" [scale]="6" />
+    <retro-sprite name="cat" [scale]="7" />
+    <retro-sprite name="skull" [scale]="6" />
+  </div>
+</div>
+<tx-progress-bar ariaLabel="Song" [value]="progress()" />
+<p class="center">
+  <button txButton size="large" [severity]="playing() ? 'secondary' : 'success'" (click)="playing() ? stop() : sing()">
+    {{ playing() ? 'GET OFF THE STAGE' : 'GO ON STAGE!' }}
+  </button>
+  <button txButton size="large" severity="danger" [disabled]="!playing()" (click)="shout()">
+    SCREAM INTO THE MIC!!!
+  </button>
+</p>
+<p class="center verdict" aria-live="polite">{{ verdict() }}</p>

@@ -1,0 +1,11 @@
+<div class="box-title">REAL 3D!!!</div>
+<div class="scene">
+  <div class="cube">
+    @for (face of faces; track face.sprite) {
+      <div [style.transform]="face.turn" [style.background]="face.color">
+        <retro-sprite [name]="face.sprite" [scale]="5" />
+      </div>
+    }
+  </div>
+</div>
+<div class="caption">Glasses not included</div>

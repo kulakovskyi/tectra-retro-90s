@@ -1,0 +1,13 @@
+.lamp {
+  margin-bottom: 8px;
+  background: radial-gradient(circle, #663399, #000000);
+  clip-path: polygon(32% 0, 68% 0, 88% 78%, 66% 100%, 34% 100%, 12% 78%);
+}
+canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+button {
+  width: 100%;
+}

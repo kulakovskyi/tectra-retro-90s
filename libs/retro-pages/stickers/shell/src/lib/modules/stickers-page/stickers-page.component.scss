@@ -1,0 +1,45 @@
+.album {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border: 10px ridge #cc6600;
+  background: #663300;
+}
+.sticker {
+  display: grid;
+  grid-template-rows: 62px auto 1fr;
+  gap: 2px;
+  min-height: 138px;
+  padding: 6px 4px;
+  place-items: center;
+  border: 3px dashed #996633;
+  background: #884411;
+  color: #ddaa77;
+  text-align: center;
+}
+.earned {
+  border: 4px solid #ffffff;
+  background: linear-gradient(135deg, #ffccff, #ccffff, #ffffcc, #ccffcc);
+  box-shadow: 3px 3px 0 #000000;
+  color: #000080;
+}
+.earned:nth-child(odd) {
+  rotate: -4deg;
+}
+.earned:nth-child(even) {
+  rotate: 3deg;
+}
+.unknown {
+  font:
+    50px Impact,
+    sans-serif;
+}
+strong {
+  font-size: 13px;
+  line-height: 1.1;
+}
+small {
+  font-size: 11px;
+  line-height: 1.2;
+}

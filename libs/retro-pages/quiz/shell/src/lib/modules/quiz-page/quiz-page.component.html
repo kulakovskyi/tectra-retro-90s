@@ -1,0 +1,23 @@
+<h2>WHICH 90s THING ARE YOU?</h2>
+<p class="center"><b>100% scientific! Developed by Dave during math.</b></p>
+@if (result(); as verdict) {
+  <div class="card result" aria-live="polite">
+    <retro-sprite [name]="verdict.sprite" [scale]="10" />
+    <div class="title">{{ verdict.title }}</div>
+    <p>{{ verdict.text }}</p>
+    <button txButton severity="danger" size="large" (click)="again()">I DISAGREE! AGAIN!</button>
+  </div>
+} @else {
+  <tx-progress-bar ariaLabel="Quiz progress" [value]="answers().length" [max]="questions.length" />
+  <div class="card">
+    <div class="title">{{ answers().length + 1 }}. {{ question().text }}</div>
+    <tx-radio-group [ariaLabel]="question().text" [ngModel]="choice()" (ngModelChange)="choice.set($event)">
+      @for (answer of question().answers; track answer) {
+        <tx-radio-button [value]="$index" [label]="answer" />
+      }
+    </tx-radio-group>
+    <button txButton severity="success" size="large" [disabled]="choice() === null" (click)="next()">
+      {{ answers().length === questions.length - 1 ? 'TELL ME THE TRUTH' : 'NEXT QUESTION' }}
+    </button>
+  </div>
+}

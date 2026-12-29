@@ -1,0 +1,71 @@
+.client {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 4px;
+  padding: 6px;
+  border: 6px outset #ffffff;
+  background: #c0c0c0;
+  color: #000000;
+}
+.folders,
+.list,
+.letter {
+  border: 3px inset #ffffff;
+  background: #ffffff;
+}
+.folders {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 8px;
+  font-size: 13px;
+}
+.list {
+  height: 210px;
+  overflow-y: auto;
+}
+.list button {
+  display: grid;
+  grid-template-columns: 118px 1fr auto;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-bottom: 1px dotted #808080;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.list button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.list .unread {
+  font-weight: bold;
+}
+.list .current {
+  background: #000080;
+  color: #ffff00;
+}
+.letter {
+  grid-column: 1 / -1;
+  min-height: 250px;
+  padding: 12px;
+}
+.letter button {
+  margin-right: 6px;
+}
+.subject {
+  color: #cc0000;
+  font:
+    24px/1.1 Impact,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+pre {
+  font:
+    bold 14px/1.5 'Courier New',
+    monospace;
+  white-space: pre-wrap;
+}

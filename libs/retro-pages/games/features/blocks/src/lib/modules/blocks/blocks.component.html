@@ -1,0 +1,25 @@
+<canvas #canvas width="220" height="396" role="img" aria-label="Falling homework"></canvas>
+<div class="side">
+  <div class="panel">
+    SCORE<b>{{ score() }}</b>
+  </div>
+  <div class="panel">
+    BEST<b>{{ best() }}</b>
+  </div>
+  <div class="panel">
+    PAGES DONE<b>{{ lines() }}</b>
+  </div>
+  <div class="panel">
+    NEXT UP<strong>{{ next().name }}</strong>
+  </div>
+  <p aria-live="polite">{{ message() }}</p>
+  <button txButton severity="success" (click)="start()">
+    {{ running() ? 'RESTART' : 'DO HOMEWORK' }}
+  </button>
+  <div class="keys">
+    <button txButton severity="secondary" aria-label="Move left" (click)="slide(-1)">◄</button>
+    <button txButton severity="secondary" aria-label="Rotate" (click)="rotate()">↻</button>
+    <button txButton severity="secondary" aria-label="Move right" (click)="slide(1)">►</button>
+    <button txButton severity="secondary" aria-label="Drop" (click)="drop()">▼▼</button>
+  </div>
+</div>

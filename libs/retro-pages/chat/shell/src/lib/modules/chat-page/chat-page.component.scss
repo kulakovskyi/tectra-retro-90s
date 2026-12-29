@@ -1,0 +1,38 @@
+.room {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  gap: 6px;
+  padding: 6px;
+  border: 8px ridge #00ff00;
+  background: #333333;
+}
+.log,
+.people {
+  height: 360px;
+  padding: 8px;
+  border: 3px inset #999999;
+  background: #000000;
+  color: #ffffff;
+  font:
+    bold 14px/1.5 'Courier New',
+    monospace;
+  overflow-wrap: anywhere;
+}
+.log {
+  overflow-y: auto;
+}
+.people {
+  font-size: 13px;
+}
+.say {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.smiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

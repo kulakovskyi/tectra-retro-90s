@@ -1,0 +1,23 @@
+pre {
+  height: 330px;
+  margin: 0;
+  padding: 10px 26px;
+  border-inline: 14px dotted #999999;
+  background: repeating-linear-gradient(#ffffff 0 18px, #ddffdd 18px 36px);
+  color: #333333;
+  font:
+    bold 13px/18px 'Courier New',
+    monospace;
+  overflow: hidden;
+}
+.machine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border: 5px outset #ddddcc;
+  background: #ccccbb;
+  font:
+    bold 15px 'Courier New',
+    monospace;
+}

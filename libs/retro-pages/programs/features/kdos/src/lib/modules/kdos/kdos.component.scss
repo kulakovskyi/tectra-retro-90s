@@ -1,0 +1,35 @@
+.screen {
+  height: 320px;
+  padding: 8px;
+  border: 3px inset #ffffff;
+  background: #000000;
+  color: #cccccc;
+  font:
+    bold 14px/1.35 'Courier New',
+    monospace;
+  overflow-y: auto;
+}
+pre {
+  margin: 0;
+  font: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+form {
+  display: flex;
+  gap: 4px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  caret-color: #00ff00;
+  font: inherit;
+  outline: none;
+}
+form:focus-within label {
+  color: #00ff00;
+}

@@ -1,0 +1,15 @@
+export const GAMES = [
+  { label: 'KEVINSTEIN 3D', value: 'maze' },
+  { label: 'HOMEWORK', value: 'blocks' },
+  { label: 'HIGHWAY', value: 'highway' },
+  { label: 'FIREWALL', value: 'firewall' },
+  { label: 'TYPING', value: 'typing' },
+  { label: 'MINES', value: 'mines' },
+  { label: 'SNAKE', value: 'snake' },
+  { label: 'SPACE IRON', value: 'iron' },
+  { label: 'CATGOTCHI', value: 'pet' },
+  { label: 'CAT PONG', value: 'pong' },
+  { label: 'MEMORY', value: 'memory' },
+  { label: 'WHACK CLIP', value: 'whack' },
+  { label: 'FLOPPIES INC', value: 'clicker' },
+];

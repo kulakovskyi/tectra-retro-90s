@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  margin-top: 14px;
+  padding: 0 12px 12px;
+  border: 8px ridge #ff0066;
+  background: #ffccdd;
+}
+.names {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+span {
+  color: #ff0000;
+  font-size: 34px;
+  line-height: 1;
+}
+.result {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+  padding: 10px;
+  background: #330011;
+  color: #ffccdd;
+  font-weight: bold;
+}

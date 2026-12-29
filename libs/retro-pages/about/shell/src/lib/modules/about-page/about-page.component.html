@@ -1,0 +1,50 @@
+<h2>★ ABOUT ME, MYSELF AND I ★</h2>
+<tx-tabs value="me">
+  <tx-tab-list ariaLabel="About me">
+    <tx-tab value="me">Me</tx-tab>
+    <tx-tab value="computer">My PC</tx-tab>
+    <tx-tab value="cat">My cat</tx-tab>
+  </tx-tab-list>
+  <tx-tab-panels>
+    <tx-tab-panel value="me">
+      <div class="card card-me">
+        <p>
+          <b>Name:</b> Kevin (online — <span class="rainbow">-=[KeViN_CyBeR_2000]=-</span>)<br />
+          <b>Age:</b> 15 and a half<br />
+          <b>Goal:</b> become a HACKER or an astronaut
+        </p>
+        @for (skill of skills; track skill.name) {
+          <div class="skill">
+            <span>{{ skill.name }}</span>
+            <tx-progress-bar [ariaLabel]="skill.name" [value]="skill.level" [showValue]="true" [color]="skill.color" />
+          </div>
+        }
+      </div>
+    </tx-tab-panel>
+    <tx-tab-panel value="computer">
+      <div class="card card-computer">
+        <retro-sprite name="computer" [scale]="8" />
+        <p>
+          <b>CPU:</b> 100 MHz (TURBO button is ALWAYS on)<br />
+          <b>Memory:</b> 16 MB, enough forever<br />
+          <b>Hard disk:</b> 1.2 GB, 1.19 GB used<br />
+          <b>Modem:</b> 28800, wakes up the whole street<br />
+          <b>Monitor:</b> 14", a cat sleeps on top
+        </p>
+      </div>
+    </tx-tab-panel>
+    <tx-tab-panel value="cat">
+      <div class="card card-cat">
+        <retro-sprite name="cat" [scale]="12" />
+        <p>
+          This is <b>MITTENS</b>. He walked on the keyboard and wrote half of this site.<br />
+          Rate the cat:
+        </p>
+        <tx-rating size="large" ariaLabel="Rate the cat" [(ngModel)]="catRating" />
+        <p class="blink">
+          {{ catRating() < 5 ? 'NOT ENOUGH!!! Mittens is offended!' : 'PURRRR!!! Correct!' }}
+        </p>
+      </div>
+    </tx-tab-panel>
+  </tx-tab-panels>
+</tx-tabs>

@@ -1,0 +1,16 @@
+<div class="score">
+  <span>SCORE: {{ score() }}</span>
+  <span>BEST: {{ best() }}</span>
+</div>
+<canvas #canvas width="480" height="320" role="img" aria-label="Snake game field"></canvas>
+<p aria-live="polite">{{ message() }}</p>
+<div class="buttons">
+  <button txButton severity="success" (click)="start()">
+    {{ running() ? 'AGAIN' : 'START!' }}
+  </button>
+  @for (key of keys; track key.name) {
+    <button txButton severity="secondary" [attr.aria-label]="key.label" (click)="turn(key.name)">
+      {{ key.symbol }}
+    </button>
+  }
+</div>

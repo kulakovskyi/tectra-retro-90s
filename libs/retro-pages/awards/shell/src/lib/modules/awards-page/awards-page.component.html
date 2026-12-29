@@ -1,0 +1,34 @@
+<h2><retro-sprite name="cup" /> MY AWARDS <retro-sprite name="cup" /></h2>
+<div class="awards">
+  @for (award of awards; track award.title) {
+    <div class="award">
+      <retro-sprite [name]="award.sprite" [scale]="5" />
+      <div class="award-title">{{ award.title }}</div>
+      <small>{{ award.from }}</small>
+    </div>
+  }
+</div>
+<retro-fire />
+<h3>GET YOUR OWN DIPLOMA FOR FREE</h3>
+<div class="row">
+  <input
+    txInput
+    aria-label="Name for the diploma"
+    placeholder="First and last name"
+    maxlength="28"
+    [fluid]="true"
+    [(ngModel)]="name"
+  />
+  <button txButton severity="warn" [disabled]="!ready()" (click)="give()">AWARD ME!</button>
+</div>
+@if (winner()) {
+  <div class="diploma">
+    <div class="diploma-title">DIPLOMA</div>
+    this is to certify that
+    <div class="rainbow winner">{{ winner() }}</div>
+    has really been on the INTERNET<br />and did not break anything)
+    <div class="sign">
+      <span>Signed: Kevin</span><span class="stamp">COOL<br />1997</span><span>Paw: Mittens</span>
+    </div>
+  </div>
+}

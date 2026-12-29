@@ -1,0 +1,42 @@
+.party {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+}
+.ad {
+  padding: 12px;
+  border: 4px dashed #ff0000;
+  text-align: center;
+}
+.ad-winner {
+  background: repeating-conic-gradient(#ffff00 0 15deg, #ff9900 0 30deg);
+  color: #000080;
+}
+.run {
+  height: 90px;
+  margin-top: 8px;
+}
+.run button {
+  transition: transform 0.12s linear;
+}
+.ad-ram {
+  background: #00ffff;
+}
+.ad-cat {
+  background: #ff99ff;
+}
+.ad-big {
+  margin-bottom: 10px;
+  color: #ff0000;
+  font:
+    30px/1 Impact,
+    sans-serif;
+  text-shadow: 2px 2px 0 #ffffff;
+}
+p {
+  margin: 10px 0 0;
+  font:
+    bold 15px 'Comic Sans MS',
+    cursive;
+}

@@ -1,0 +1,22 @@
+<div class="score">
+  <span>BRICKS LEFT: {{ left() }}</span>
+  <span>LIVES: {{ '♥'.repeat(lives()) }}</span>
+</div>
+<canvas
+  #canvas
+  width="480"
+  height="340"
+  role="img"
+  aria-label="A burning wall, a ball and a paddle"
+  (pointermove)="aim($event)"
+  (pointerdown)="launch()"
+></canvas>
+<p aria-live="polite">{{ message() }}</p>
+<div class="buttons">
+  <button txButton severity="success" (click)="start()">
+    {{ running() ? 'RESTART' : 'HACK THE FIREWALL' }}
+  </button>
+  <button txButton severity="secondary" aria-label="Left" (click)="shift(-44)">◄</button>
+  <button txButton severity="danger" (click)="launch()">LAUNCH</button>
+  <button txButton severity="secondary" aria-label="Right" (click)="shift(44)">►</button>
+</div>

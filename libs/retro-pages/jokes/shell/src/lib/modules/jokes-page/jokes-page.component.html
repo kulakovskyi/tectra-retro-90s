@@ -1,0 +1,10 @@
+<h2>☺ JOKES ☺</h2>
+<div class="stage">
+  <retro-sprite name="joker" [scale]="9" />
+  <div class="bubble" aria-live="polite">{{ joke() }}</div>
+</div>
+<p class="center">
+  <button txButton size="large" severity="warn" (click)="next()">ONE MORE JOKE!!!</button>
+  <button txButton size="large" severity="help" (click)="laugh()">LAUGH</button>
+</p>
+<p class="laugh">{{ 'HA-'.repeat(laughs()) }}{{ laughs() ? 'HA!!!' : 'Press “LAUGH” if it is funny' }}</p>

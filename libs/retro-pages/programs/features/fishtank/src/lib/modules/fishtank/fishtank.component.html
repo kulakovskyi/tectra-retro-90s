@@ -1,0 +1,15 @@
+<retro-window title="Fish Tank (water resistant)" [width]="470" (closed)="closed.emit()">
+  <canvas
+    #canvas
+    width="220"
+    height="140"
+    role="img"
+    [attr.aria-label]="fishes() + ' fish in a tank'"
+    (click)="knock($event)"
+  ></canvas>
+  <div class="row">
+    <button txButton size="small" severity="warn" (click)="feed()">FEED</button>
+    <button txButton size="small" severity="info" (click)="add()">MORE FISH</button>
+    <span aria-live="polite">{{ note() }}</span>
+  </div>
+</retro-window>

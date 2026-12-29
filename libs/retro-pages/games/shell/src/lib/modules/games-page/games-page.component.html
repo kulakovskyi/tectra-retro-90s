@@ -1,0 +1,54 @@
+<h2><retro-sprite name="pad" /> ARCADE <retro-sprite name="pad" /></h2>
+<div class="choose">
+  @for (item of games; track item.value) {
+    <button
+      txButton
+      [severity]="game() === item.value ? 'danger' : 'info'"
+      [attr.aria-pressed]="game() === item.value"
+      (click)="game.set(item.value)"
+    >
+      {{ item.label }}
+    </button>
+  }
+</div>
+@switch (game()) {
+  @case ('highway') {
+    <retro-highway />
+  }
+  @case ('firewall') {
+    <retro-firewall />
+  }
+  @case ('typing') {
+    <retro-typing />
+  }
+  @case ('snake') {
+    <retro-snake />
+  }
+  @case ('iron') {
+    <retro-space-iron />
+  }
+  @case ('pet') {
+    <retro-tamagotchi />
+  }
+  @case ('maze') {
+    <retro-maze />
+  }
+  @case ('blocks') {
+    <retro-blocks />
+  }
+  @case ('pong') {
+    <retro-pong />
+  }
+  @case ('memory') {
+    <retro-memory />
+  }
+  @case ('whack') {
+    <retro-whack />
+  }
+  @case ('clicker') {
+    <retro-clicker />
+  }
+  @default {
+    <retro-minesweeper />
+  }
+}

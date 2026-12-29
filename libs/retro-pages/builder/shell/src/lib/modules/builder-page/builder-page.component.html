@@ -1,0 +1,78 @@
+<h2>
+  <retro-sprite name="worker" [scale]="2" /> HOMEPAGE-O-MATIC
+  <retro-sprite name="worker" [scale]="2" />
+</h2>
+<p class="center"><b>Your own ugly web site in 60 seconds! No taste required!</b></p>
+<div class="form">
+  <tx-field label="Title">
+    <input txInput maxlength="24" [fluid]="true" [ngModel]="draft().title" (ngModelChange)="patch({ title: $event })" />
+  </tx-field>
+  <tx-field label="What do you want to tell the world?">
+    <input txInput maxlength="90" [fluid]="true" [ngModel]="draft().text" (ngModelChange)="patch({ text: $event })" />
+  </tx-field>
+  <tx-field label="Background">
+    <tx-select [options]="backgrounds" [ngModel]="draft().background" (ngModelChange)="patch({ background: $event })" />
+  </tx-field>
+  <tx-field label="Font">
+    <tx-select [options]="fonts" [ngModel]="draft().font" (ngModelChange)="patch({ font: $event })" />
+  </tx-field>
+  <tx-field label="Mascot">
+    <tx-select [options]="mascots" [ngModel]="draft().mascot" (ngModelChange)="patch({ mascot: $event })" />
+  </tx-field>
+  <div class="switches">
+    <tx-toggle-switch label="FIRE" [ngModel]="draft().fire" (ngModelChange)="patch({ fire: $event })" />
+    <tx-toggle-switch label="Blinking" [ngModel]="draft().blink" (ngModelChange)="patch({ blink: $event })" />
+    <tx-toggle-switch
+      label="Never finished"
+      [ngModel]="draft().construction"
+      (ngModelChange)="patch({ construction: $event })"
+    />
+  </div>
+</div>
+<div class="browser">
+  <div class="address">Location: http://www.kevins-friends.example/~{{ slug() }}/</div>
+  <div class="preview" [style.background]="draft().background" [style.font-family]="draft().font">
+    <div class="preview-title" [class.blink]="draft().blink">
+      {{ draft().title || 'Untitled' }}
+    </div>
+    <div class="row">
+      <retro-sprite [name]="draft().mascot" [scale]="4" />
+      <p>{{ draft().text || '(speechless)' }}</p>
+      <retro-sprite [name]="draft().mascot" [scale]="4" />
+    </div>
+    @if (draft().construction) {
+      <div class="tape">UNDER CONSTRUCTION SINCE 1997</div>
+    }
+    @if (draft().fire) {
+      <retro-fire />
+    }
+    <small>You are visitor 0000001 (it was you)</small>
+  </div>
+</div>
+<p class="center">
+  <button txButton severity="help" (click)="surprise()">MAKE IT WORSE</button>
+  <button txButton size="large" severity="danger" (click)="publish()">PUBLISH TO THE WORLD!</button>
+</p>
+<h3>THE NEIGHBORHOOD</h3>
+<div class="street">
+  @for (site of sites(); track site.id) {
+    <div class="house">
+      <div class="mini" [style.background]="site.background" [style.font-family]="site.font">
+        <retro-sprite [name]="site.mascot" [scale]="2" />
+        <b>{{ site.title || 'Untitled' }}</b>
+      </div>
+      <button txButton size="small" severity="secondary" (click)="edit(site)">VISIT</button>
+      <button
+        txButton
+        size="small"
+        severity="danger"
+        [attr.aria-label]="'Demolish ' + site.title"
+        (click)="demolish(site.id)"
+      >
+        ×
+      </button>
+    </div>
+  } @empty {
+    <p class="center">Empty street. A tumbleweed rolls by. Build something!</p>
+  }
+</div>

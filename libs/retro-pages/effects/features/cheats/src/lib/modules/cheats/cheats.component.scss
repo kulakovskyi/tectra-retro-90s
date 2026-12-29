@@ -1,0 +1,22 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 935;
+  overflow: hidden;
+  pointer-events: none;
+}
+span {
+  position: absolute;
+  top: -140px;
+  animation: drop 3s cubic-bezier(0.4, 0, 1, 1) both;
+}
+@keyframes drop {
+  to {
+    transform: translateY(calc(100vh + 280px)) rotate(400deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    display: none;
+  }
+}

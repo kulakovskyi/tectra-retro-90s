@@ -1,0 +1,65 @@
+.desk {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 14px;
+  border: 8px outset #666666;
+  background: linear-gradient(#444466, #111122);
+  color: #00ff00;
+  font-size: 12px;
+  font-weight: bold;
+}
+.reel {
+  width: 130px;
+  height: 130px;
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #000000 0 8%, #ff00ff 8% 30%, transparent 30%),
+    conic-gradient(#333333, #000000 20%, #333333 25%, #000000 50%, #555555 60%, #000000 80%, #333333);
+}
+.spin {
+  animation: spin 1.8s linear infinite;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 92px repeat(16, 1fr);
+  gap: 3px;
+  padding: 8px;
+  border: 8px inset #666666;
+  background: #000000;
+}
+.name {
+  border: 3px outset #ffffff;
+  color: #000000;
+  cursor: pointer;
+  font:
+    bold 13px 'Comic Sans MS',
+    cursive;
+}
+.step {
+  height: 34px;
+  padding: 0;
+  border: 2px outset #777777;
+  background: #333333;
+  cursor: pointer;
+}
+.step.quarter {
+  border-left-color: #ffffff;
+}
+.step.now {
+  box-shadow: inset 0 0 0 4px #ffffff;
+}
+.center button {
+  margin: 3px 2px;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

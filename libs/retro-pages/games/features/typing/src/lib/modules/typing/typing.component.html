@@ -1,0 +1,32 @@
+<div class="score">
+  <span>TYPED: {{ score() }}</span>
+  <span>BEST: {{ best() }}</span>
+  <span>SHIELD: {{ '■'.repeat(lives()) }}</span>
+</div>
+<div class="sky" aria-live="off">
+  @for (item of fallers(); track item.id) {
+    <div [style.left.%]="item.left" [style.top.%]="item.top">
+      <retro-sprite [name]="item.sprite" [scale]="2" />
+      <span>{{ item.word }}</span>
+    </div>
+  }
+</div>
+<div class="line">
+  <input
+    #field
+    txInput
+    aria-label="Type the falling words"
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+    placeholder="TYPE HERE!!!"
+    [fluid]="true"
+    [disabled]="!running()"
+    [ngModel]="typed()"
+    (ngModelChange)="type($event)"
+  />
+  <button txButton severity="danger" (click)="start()">
+    {{ running() ? 'RESTART' : 'START TYPING' }}
+  </button>
+</div>
+<p aria-live="polite">{{ message() }}</p>

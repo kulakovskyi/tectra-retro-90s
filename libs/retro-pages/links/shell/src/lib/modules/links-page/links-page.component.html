@@ -1,0 +1,15 @@
+<h2><retro-sprite name="link" /> COOL LINKS <retro-sprite name="link" /></h2>
+<div class="sites">
+  @for (site of sites; track site.name) {
+    <button type="button" class="site" [style.background]="site.color" (click)="open(site.name)">
+      <span class="site-name">{{ site.name }}</span>
+      {{ site.about }}
+    </button>
+  }
+</div>
+<div class="ring">
+  <div class="ring-title">WEBRING “KEVINS OF THE WORLD”</div>
+  <button txButton severity="info" (click)="move(-1)">◄ BACK</button>
+  <button txButton severity="danger" (click)="move(0)">RANDOM</button>
+  <button txButton severity="info" (click)="move(1)">NEXT ►</button>
+</div>

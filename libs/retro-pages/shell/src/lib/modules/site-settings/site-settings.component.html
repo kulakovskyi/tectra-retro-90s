@@ -1,0 +1,23 @@
+<div class="box-title">MAKE IT PRETTY</div>
+<b class="trash-label">TRASH-O-METER: {{ chaos.trash() }}{{ chaos.trash() === 11 ? '!!!' : '' }}</b>
+<tx-slider
+  class="trash-slider"
+  ariaLabel="Trash level"
+  [min]="0"
+  [max]="11"
+  [showSteps]="true"
+  [(ngModel)]="chaos.trash"
+/>
+<label for="wallpaper">Wallpaper:</label>
+<tx-select inputId="wallpaper" [options]="wallpapers" [(ngModel)]="settings.wallpaper" />
+<label for="trail">Mouse tail:</label>
+<tx-select inputId="trail" [options]="trails" [(ngModel)]="settings.trail" />
+<label for="encoding">Encoding:</label>
+<tx-select
+  inputId="encoding"
+  [options]="encodings"
+  [ngModel]="encoding.current()"
+  (ngModelChange)="encoding.apply($event)"
+/>
+Paper:
+<tx-color-picker ariaLabel="Paper color" [presets]="paperColors" [(ngModel)]="settings.paper" />

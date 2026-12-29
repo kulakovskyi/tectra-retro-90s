@@ -1,0 +1,11 @@
+@for (flyer of flyers; track $index) {
+  <div
+    class="flyer"
+    [class.back]="flyer.back"
+    [style.top.vh]="flyer.top"
+    [style.animation-duration.s]="flyer.seconds"
+    [style.animation-delay.s]="flyer.delay"
+  >
+    <retro-sprite [name]="flyer.sprite" [scale]="flyer.scale" />
+  </div>
+}

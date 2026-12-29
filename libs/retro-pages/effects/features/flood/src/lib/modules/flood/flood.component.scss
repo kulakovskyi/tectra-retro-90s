@@ -1,0 +1,59 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 932;
+  overflow: hidden;
+  pointer-events: none;
+}
+.water {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 200, 255, 0.55), rgba(0, 0, 160, 0.8));
+  animation: rise 10s ease-in-out both;
+}
+.wave {
+  position: absolute;
+  inset: -22px 0 auto;
+  height: 24px;
+  background: radial-gradient(circle at 20px 26px, rgba(0, 200, 255, 0.55) 20px, transparent 21px) 0 0 / 40px 24px;
+  animation: wave 1s linear infinite;
+}
+span {
+  position: absolute;
+  animation: float 1.8s ease-in-out infinite alternate;
+}
+i {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: bubble 3s linear infinite;
+}
+@keyframes rise {
+  0%,
+  100% {
+    transform: translateY(105%);
+  }
+  35%,
+  75% {
+    transform: translateY(22%);
+  }
+}
+@keyframes wave {
+  to {
+    background-position: 40px 0;
+  }
+}
+@keyframes float {
+  to {
+    transform: translate(30px, 24px) rotate(18deg);
+  }
+}
+@keyframes bubble {
+  to {
+    transform: translateY(-90vh);
+    opacity: 0;
+  }
+}

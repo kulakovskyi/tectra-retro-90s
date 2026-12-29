@@ -1,0 +1,24 @@
+<div class="score">
+  <span>FLOPPIES: {{ found() }} / 5</span>
+  <span>DAVES MET: {{ met() }}</span>
+  <span>{{ clock() }} s</span>
+</div>
+<canvas #canvas width="240" height="150" role="img" aria-label="3D view of the basement maze"></canvas>
+<p aria-live="polite">{{ message() }}</p>
+<div class="buttons">
+  <button txButton severity="success" (click)="start()">
+    {{ running() ? 'RESTART' : 'ENTER THE BASEMENT' }}
+  </button>
+  @for (key of keys; track key.id) {
+    <button
+      txButton
+      severity="secondary"
+      [attr.aria-label]="key.label"
+      (pointerdown)="held.add(key.id)"
+      (pointerup)="held.delete(key.id)"
+      (pointerleave)="held.delete(key.id)"
+    >
+      {{ key.symbol }}
+    </button>
+  }
+</div>

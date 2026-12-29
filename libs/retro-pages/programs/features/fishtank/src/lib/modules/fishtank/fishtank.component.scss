@@ -1,0 +1,14 @@
+canvas {
+  display: block;
+  width: 100%;
+  border: 4px inset #ffffff;
+  cursor: pointer;
+  image-rendering: pixelated;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+}

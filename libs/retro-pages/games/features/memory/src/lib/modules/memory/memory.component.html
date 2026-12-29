@@ -1,0 +1,20 @@
+<div class="table">
+  @for (card of cards(); track card.id) {
+    <button
+      type="button"
+      class="card"
+      [class.open]="shown(card)"
+      [class.found]="card.found"
+      [attr.aria-label]="'Card ' + ($index + 1) + (shown(card) ? ': ' + card.face : ', face down')"
+      (click)="turn(card)"
+    >
+      @if (shown(card)) {
+        <retro-sprite [name]="card.face" [scale]="4" />
+      } @else {
+        K
+      }
+    </button>
+  }
+</div>
+<p aria-live="polite">{{ message() }}</p>
+<button txButton severity="success" (click)="deal()">DEAL AGAIN</button>

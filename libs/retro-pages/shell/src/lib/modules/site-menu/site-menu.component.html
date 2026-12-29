@@ -1,0 +1,17 @@
+<nav aria-label="Site menu">
+  @for (item of pages; track item.id) {
+    @if (item.group) {
+      <div class="menu-group">{{ item.group }}</div>
+    }
+    <button
+      txButton
+      class="menu-button"
+      [severity]="navigation.page() === item.id ? 'danger' : 'secondary'"
+      [attr.aria-current]="navigation.page() === item.id ? 'page' : null"
+      (click)="navigation.go(item.id)"
+    >
+      <retro-sprite [name]="item.sprite" [scale]="2" />
+      {{ item.label }}
+    </button>
+  }
+</nav>

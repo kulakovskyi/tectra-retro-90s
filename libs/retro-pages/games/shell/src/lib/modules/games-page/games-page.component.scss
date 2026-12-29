@@ -1,0 +1,10 @@
+.choose button {
+  padding-inline: 2px;
+  font-size: 12px;
+}
+.choose {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-bottom: 16px;
+}

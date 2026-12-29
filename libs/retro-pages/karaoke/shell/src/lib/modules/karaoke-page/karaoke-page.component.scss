@@ -1,0 +1,93 @@
+.stage {
+  position: relative;
+  padding: 40px 14px 12px;
+  border: 12px ridge #ff00ff;
+  background: radial-gradient(ellipse at bottom, #ff6600, #330066 70%);
+  color: #ffffff;
+  text-align: center;
+  overflow: hidden;
+}
+.lamps {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 26px;
+  background: repeating-linear-gradient(90deg, #ffff00 0 20px, #ff0000 20px 40px, #00ffff 40px 60px);
+}
+.song {
+  color: #ffff00;
+  font-size: 14px;
+  font-weight: bold;
+}
+.line {
+  min-height: 100px;
+  padding-top: 46px;
+  font:
+    38px/1.1 Impact,
+    sans-serif;
+  text-shadow: 3px 3px 0 #000000;
+}
+.line span {
+  position: relative;
+  display: inline-block;
+  margin: 0 3px;
+}
+.sung {
+  color: #ffff00;
+}
+.ball {
+  position: absolute;
+  top: -30px;
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #ff0000 40%);
+  animation: bounce 0.38s ease-out;
+}
+.next {
+  min-height: 24px;
+  opacity: 0.75;
+  font-weight: bold;
+}
+.band {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 16px;
+}
+.rock retro-sprite {
+  animation: rock 0.38s ease-in-out infinite alternate;
+}
+.rock retro-sprite:nth-child(2) {
+  animation-delay: -0.38s;
+}
+.verdict {
+  min-height: 30px;
+  color: #cc0000;
+  font:
+    24px/1.2 Impact,
+    sans-serif;
+}
+.center button {
+  margin: 0 4px;
+}
+@keyframes bounce {
+  40% {
+    transform: translateY(-20px);
+  }
+}
+@keyframes rock {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(10deg) translateY(-12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rock retro-sprite,
+  .ball {
+    animation: none;
+  }
+}

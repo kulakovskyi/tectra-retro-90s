@@ -1,0 +1,22 @@
+<h2>★ MY STICKER BOOK ★</h2>
+<tx-progress-bar ariaLabel="Stickers collected" [value]="percent()" [showValue]="true" />
+<p class="center">
+  <b>{{ book.count() }} of {{ stickers.length }}. {{ verdict() }}</b>
+</p>
+<div class="album">
+  @for (sticker of stickers; track sticker.id) {
+    <div class="sticker" [class.earned]="book.earned().includes(sticker.id)">
+      @if (book.earned().includes(sticker.id)) {
+        <retro-sprite [name]="sticker.sprite" [scale]="4" />
+        <strong>{{ sticker.title }}</strong>
+      } @else {
+        <span class="unknown" aria-hidden="true">?</span>
+        <strong>{{ sticker.title }}</strong>
+      }
+      <small>{{ sticker.hint }}</small>
+    </div>
+  }
+</div>
+<p class="center">
+  <button txButton severity="secondary" [disabled]="!book.count()" (click)="peel()">PEEL THEM ALL OFF</button>
+</p>

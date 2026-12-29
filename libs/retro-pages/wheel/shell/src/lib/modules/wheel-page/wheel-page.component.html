@@ -1,0 +1,22 @@
+<h2>WHEEL OF WHATEVER</h2>
+<p class="center"><b>Every spin wins! Not every win is good!</b></p>
+<div class="show">
+  <retro-sprite name="joker" [scale]="6" />
+  <div class="stand">
+    <div class="pointer" aria-hidden="true"></div>
+    <div class="wheel" [style.rotate.deg]="angle()" [style.background]="background">
+      @for (prize of prizes; track prize.name) {
+        <span [style.rotate.deg]="$index * sector + sector / 2">{{ prize.name }}</span>
+      }
+    </div>
+  </div>
+  <retro-sprite name="joker" [scale]="6" />
+</div>
+<p class="center">
+  <button txButton size="large" severity="danger" [disabled]="spinning()" (click)="spin()">SPIN IT!!!</button>
+</p>
+<div class="answer" aria-live="polite">{{ message() }}</div>
+<p>
+  <b>YOUR PRIZES:</b>
+  <tx-tag-list severity="danger" emptyText="none yet" [tags]="won()" [limit]="8" />
+</p>

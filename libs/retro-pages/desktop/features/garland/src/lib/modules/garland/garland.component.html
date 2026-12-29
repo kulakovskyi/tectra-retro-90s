@@ -1,0 +1,3 @@
+@for (bulb of bulbs; track bulb) {
+  <i [style.--bulb]="colors[bulb % 5]" [class.odd]="bulb % 2"></i>
+}

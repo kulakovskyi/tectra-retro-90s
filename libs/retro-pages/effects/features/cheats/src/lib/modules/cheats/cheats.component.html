@@ -1,0 +1,5 @@
+@for (drop of drops(); track drop.id) {
+  <span [style.left.%]="drop.left" [style.animation-delay.s]="drop.delay">
+    <retro-sprite [name]="drop.sprite" [scale]="drop.scale" />
+  </span>
+}

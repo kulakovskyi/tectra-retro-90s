@@ -1,0 +1,53 @@
+.form {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 16px 20px 20px;
+  border: 10px groove #ff6600;
+  background: #eeeeee;
+  color: #000000;
+}
+.form > h3 {
+  justify-self: stretch;
+  margin: 0;
+}
+.form > p {
+  margin: 0;
+}
+tx-slider {
+  width: 100%;
+}
+.big {
+  justify-self: center;
+  color: #cc0000;
+  font:
+    46px Impact,
+    sans-serif;
+}
+.rules {
+  display: grid;
+  gap: 3px;
+  color: #cc0000;
+  font-weight: bold;
+}
+.ok {
+  color: #008800;
+}
+.captcha {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.captcha button {
+  display: grid;
+  height: 92px;
+  place-items: center;
+  border: 4px solid #999999;
+  background: #cceeff;
+  cursor: pointer;
+}
+.captcha button[aria-pressed='true'] {
+  border: 8px solid #0000ff;
+}

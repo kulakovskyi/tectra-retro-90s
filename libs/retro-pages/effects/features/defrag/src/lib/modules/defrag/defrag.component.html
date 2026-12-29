@@ -1,0 +1,12 @@
+<tx-dialog header="Defragmenting drive C:" width="560px" [(visible)]="visible">
+  <div class="disk" aria-hidden="true">
+    @for (cell of cells(); track $index) {
+      <i [style.background]="colors[cell]"></i>
+    }
+  </div>
+  <p aria-live="polite">{{ phase() }}</p>
+  <tx-progress-bar ariaLabel="Defragmentation" [value]="percent()" [showValue]="true" />
+  <tx-dialog-footer>
+    <button txButton severity="secondary" (click)="visible.set(false)">It is past my bedtime</button>
+  </tx-dialog-footer>
+</tx-dialog>

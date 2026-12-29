@@ -1,0 +1,28 @@
+<div class="stripes"></div>
+<retro-word-art text="KEVIN’S SITE" />
+@if (!dialing()) {
+  <p class="lead">You are standing at the gates of the <span class="rainbow">COOLEST</span> site on the INTERNET</p>
+  <div class="enter">
+    <retro-sprite name="joker" [scale]="7" />
+    <button txButton size="large" severity="danger" class="enter-button" (click)="dial()">►► ENTER ◄◄</button>
+    <retro-sprite name="joker" [scale]="7" />
+  </div>
+  <p class="warning">
+    WARNING! Optimized for “NetCrate Navigator 4.0”, 800×600, 256 colors.<br />
+    Weighs a whole 94 KB! By pressing “ENTER” you turn on the MUSIC.
+  </p>
+} @else {
+  <div class="window">
+    <div class="window-title">Dial-up connection: “Dave’s Basement Internet”</div>
+    <div class="window-body">
+      <retro-sprite name="computer" [scale]="6" />
+      <pre aria-live="polite">{{ lines().join('\n') }}<span class="blink">█</span></pre>
+    </div>
+    <div class="window-foot">
+      <tx-progress-bar ariaLabel="Connecting" [value]="percent()" [showValue]="true" />
+      <button txButton severity="secondary" (click)="enter()">Skip (rich people only)</button>
+    </div>
+  </div>
+}
+<retro-fire />
+<div class="stripes"></div>

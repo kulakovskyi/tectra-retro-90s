@@ -1,0 +1,18 @@
+:host {
+  display: grid;
+  justify-items: center;
+}
+canvas {
+  border: 8px ridge #ff9900;
+  cursor: none;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+p {
+  margin: 8px 0;
+  font-weight: bold;
+}
+.buttons {
+  display: flex;
+  gap: 6px;
+}

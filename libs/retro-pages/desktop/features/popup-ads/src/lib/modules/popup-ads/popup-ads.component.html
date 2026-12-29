@@ -1,0 +1,71 @@
+@if (party(); as run) {
+  <div class="party">
+    @for (item of [run]; track item) {
+      <tx-confetti />
+    }
+  </div>
+}
+<tx-dialog
+  header="!!! CONGRATULATIONS !!!"
+  width="430px"
+  autoFocus="none"
+  [modal]="false"
+  [blockScroll]="false"
+  [draggable]="true"
+  [(visible)]="winner"
+  (visibleChange)="onWinner($event)"
+>
+  <div class="ad ad-winner">
+    <div class="ad-big">YOU ARE VISITOR<br />#1,000,000!!!</div>
+    <retro-sprite name="joker" [scale]="7" />
+    <p>This is not a joke! You won the <b>SUPER PRIZE</b>!</p>
+  </div>
+  <tx-dialog-footer>
+    <button txButton severity="danger" size="large" (click)="claim()">CLAIM PRIZE!</button>
+    <button txButton severity="secondary" (click)="winner.set(false); onWinner(false)">No thanks</button>
+  </tx-dialog-footer>
+</tx-dialog>
+<tx-dialog
+  header="Wait!!!"
+  width="360px"
+  position="bottom-left"
+  autoFocus="none"
+  [modal]="false"
+  [blockScroll]="false"
+  [draggable]="true"
+  [(visible)]="second"
+  (visibleChange)="onSecond($event)"
+>
+  <div class="ad ad-ram">
+    <div class="ad-big">DOWNLOAD<br />MORE RAM!</div>
+    <retro-sprite name="computer" [scale]="6" />
+    <p>+32 MB of memory over your modem. Only 9 days to go!</p>
+    <div class="run">
+      <button
+        txButton
+        severity="danger"
+        [style.transform]="'translate(' + run().x + 'px, ' + run().y + 'px)'"
+        (pointerenter)="escape()"
+        (click)="second.set(false); onSecond(false)"
+      >
+        {{ run().times < 6 ? 'CLOSE' : 'ok, you got me' }}
+      </button>
+    </div>
+  </div>
+</tx-dialog>
+<tx-dialog
+  header="Last window, honest"
+  width="340px"
+  position="top-right"
+  autoFocus="none"
+  [modal]="false"
+  [blockScroll]="false"
+  [draggable]="true"
+  [(visible)]="third"
+>
+  <div class="ad ad-cat">
+    <div class="ad-big">MITTENS THE CAT<br />IS WATCHING YOU</div>
+    <retro-sprite name="cat" [scale]="8" />
+    <p>He knows you closed two windows.</p>
+  </div>
+</tx-dialog>

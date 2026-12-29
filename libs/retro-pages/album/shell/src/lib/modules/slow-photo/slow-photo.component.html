@@ -1,0 +1,4 @@
+<canvas #canvas width="120" height="80" role="img" [attr.aria-label]="label()"></canvas>
+<div class="speed">
+  {{ rows() < 80 ? 'Loaded ' + percent() + '%... do not breathe' : 'LOADED!!!' }}
+</div>

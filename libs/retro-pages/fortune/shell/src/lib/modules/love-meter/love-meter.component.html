@@ -1,0 +1,29 @@
+<h3>LOVE-O-METER 3000</h3>
+<div class="names">
+  <input
+    txInput
+    aria-label="First name"
+    placeholder="You"
+    maxlength="16"
+    [fluid]="true"
+    [ngModel]="first()"
+    (ngModelChange)="first.set($event); percent.set(null)"
+  />
+  <span aria-hidden="true">♥</span>
+  <input
+    txInput
+    aria-label="Second name"
+    placeholder="Your crush"
+    maxlength="16"
+    [fluid]="true"
+    [ngModel]="second()"
+    (ngModelChange)="second.set($event); percent.set(null)"
+  />
+</div>
+<div class="result">
+  <tx-knob ariaLabel="Love" valueTemplate="{value}%" [size]="120" [readonly]="true" [ngModel]="percent() ?? 0" />
+  <div>
+    <button txButton size="large" severity="danger" [disabled]="!ready()" (click)="measure()">MEASURE LOVE</button>
+    <p aria-live="polite">{{ verdict() }}</p>
+  </div>
+</div>

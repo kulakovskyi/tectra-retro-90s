@@ -1,0 +1,29 @@
+:host {
+  display: grid;
+  justify-items: center;
+}
+.score {
+  display: flex;
+  justify-content: space-between;
+  width: 496px;
+  padding: 4px 10px;
+  background: #330000;
+  color: #ff9900;
+  font:
+    19px Impact,
+    sans-serif;
+}
+canvas {
+  border: 8px ridge #ff3300;
+  cursor: none;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+p {
+  margin: 8px 0;
+  font-weight: bold;
+}
+.buttons {
+  display: flex;
+  gap: 5px;
+}

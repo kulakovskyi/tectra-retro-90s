@@ -1,0 +1,47 @@
+<h2><retro-sprite name="disk" /> FILE DUMP <retro-sprite name="disk" /></h2>
+<p class="center"><b>All files checked by antivirus (last year)!</b></p>
+<tx-table ariaLabel="Files" dataKey="name" [stripedRows]="true" [value]="files" [columns]="columns">
+  <ng-template txTableCell="name" let-value="value"
+    ><b class="file">{{ value }}</b></ng-template
+  >
+  <ng-template txTableCell="about" let-value="value"
+    ><span class="about">{{ value }}</span></ng-template
+  >
+  <ng-template txTableCell="size" let-value="value">{{ value }} KB</ng-template>
+  <ng-template txTableCell="action" [txTableCellOf]="files" let-file>
+    <button
+      txButton
+      size="small"
+      severity="success"
+      [attr.aria-label]="'Download ' + file.name"
+      (click)="download(file)"
+    >
+      GET IT
+    </button>
+  </ng-template>
+</tx-table>
+<tx-dialog
+  width="440px"
+  [header]="'Downloading: ' + (current()?.name ?? '')"
+  [visible]="current() !== null"
+  (visibleChange)="$event || cancel()"
+>
+  <div class="download">
+    <retro-sprite name="disk" [scale]="5" />
+    <div>
+      <tx-progress-bar ariaLabel="Download" [value]="percent()" [showValue]="true" />
+      <p aria-live="polite">{{ status() }}</p>
+    </div>
+  </div>
+  <tx-dialog-footer>
+    @if (percent() === 100) {
+      <button txButton severity="danger" (click)="launch()">RUN IT!</button>
+    }
+    @if (failed()) {
+      <button txButton severity="danger" (click)="retry()">Dial again</button>
+    }
+    <button txButton severity="secondary" (click)="cancel()">
+      {{ percent() === 100 ? 'Close' : 'Cancel' }}
+    </button>
+  </tx-dialog-footer>
+</tx-dialog>

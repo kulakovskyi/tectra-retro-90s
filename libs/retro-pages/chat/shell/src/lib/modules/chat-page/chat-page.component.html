@@ -1,0 +1,37 @@
+<h2><retro-sprite name="bubble" /> CHAT “THE PORCH” <retro-sprite name="bubble" /></h2>
+<div class="room">
+  <div #log class="log" role="log" aria-label="Chat messages" tabindex="0">
+    @for (line of lines(); track line.id) {
+      <div>
+        <b [style.color]="line.color">&lt;{{ line.name }}&gt;</b> {{ line.text }}
+      </div>
+    }
+  </div>
+  <div class="people">
+    <u>Online: {{ people.length + 1 }}</u>
+    @for (person of people; track person.name) {
+      <div [style.color]="person.color">{{ person.name }}</div>
+    }
+    <div>YOU</div>
+  </div>
+</div>
+<form class="say" (ngSubmit)="say()">
+  <input
+    txInput
+    name="text"
+    aria-label="Message"
+    autocomplete="off"
+    placeholder="Type here!!!"
+    maxlength="140"
+    [fluid]="true"
+    [(ngModel)]="draft"
+  />
+  <button txButton type="submit" severity="danger">YELL!</button>
+</form>
+<div class="smiles">
+  @for (smile of smiles; track smile) {
+    <button txButton severity="secondary" size="small" (click)="draft.set(draft() + ' ' + smile)">
+      {{ smile }}
+    </button>
+  }
+</div>

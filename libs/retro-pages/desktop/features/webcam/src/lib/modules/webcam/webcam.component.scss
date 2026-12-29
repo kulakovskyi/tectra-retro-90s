@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  border: 5px ridge #00ffff;
+  background: #000000;
+  color: #00ff00;
+  font:
+    bold 12px/1.4 'Courier New',
+    monospace;
+  text-align: center;
+}
+canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+b {
+  color: #ff0000;
+}
+.caption {
+  padding: 4px;
+}

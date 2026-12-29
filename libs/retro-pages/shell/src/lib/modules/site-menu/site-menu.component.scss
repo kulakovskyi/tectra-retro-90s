@@ -1,0 +1,15 @@
+nav {
+  display: grid;
+  gap: 4px;
+}
+
+.menu-group {
+  margin-top: 4px;
+  padding: 2px;
+  background: linear-gradient(90deg, #ff0000, #0000ff);
+  color: #ffff00;
+  font:
+    16px Impact,
+    sans-serif;
+  text-align: center;
+}

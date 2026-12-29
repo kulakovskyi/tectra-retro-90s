@@ -1,0 +1,95 @@
+.site {
+  width: 1000px;
+  margin: 12px auto 60px;
+  border: 12px ridge #ff00ff;
+  background: #000000;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 110px 1fr 110px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: radial-gradient(circle, #000099, #000000);
+}
+
+.ticker {
+  display: block;
+  padding: 6px 0;
+  border-block: 4px outset #ffff00;
+  background: #ff0000;
+  color: #ffff00;
+  font:
+    bold 20px 'Comic Sans MS',
+    cursive;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 200px;
+}
+
+aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  padding: 10px;
+}
+
+.left {
+  background: repeating-linear-gradient(45deg, #008080 0 10px, #00a0a0 10px 20px);
+}
+
+.right {
+  background: repeating-linear-gradient(-45deg, #00ff00 0 10px, #66ff00 10px 20px);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 720px;
+  padding: 6px 16px 16px;
+  border-inline: 8px groove #ffff00;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(255, 0, 255, 0.22) 2px, transparent 3px);
+  background-size: 18px 18px;
+}
+
+.clock {
+  border: 5px ridge #ffff00;
+  background: #ff00ff;
+  color: #00ff00;
+  font-weight: bold;
+  text-align: center;
+
+  tx-analog-clock {
+    margin-inline: auto;
+    padding: 14px 0;
+  }
+}
+
+.new-year {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 8px;
+  border: 5px ridge #ff0000;
+  background: #006600;
+  color: #ffff00;
+  font-weight: bold;
+
+  .box-title {
+    justify-self: stretch;
+  }
+
+  tx-countdown {
+    font:
+      30px Impact,
+      sans-serif;
+  }
+}
+
+main retro-banner-ad {
+  margin-top: 18px;
+}

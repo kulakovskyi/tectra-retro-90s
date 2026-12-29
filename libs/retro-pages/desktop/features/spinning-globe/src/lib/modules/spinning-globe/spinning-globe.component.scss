@@ -1,0 +1,9 @@
+:host {
+  display: inline-block;
+  line-height: 0;
+}
+canvas {
+  width: 110px;
+  height: 110px;
+  image-rendering: pixelated;
+}

@@ -1,0 +1,31 @@
+@if (open()) {
+  <div class="window" role="dialog" aria-label="Pager: Dave">
+    <div class="bar">
+      UH-OH PAGER: DaVe_666
+      <button type="button" aria-label="Minimize the pager" (click)="open.set(false)">_</button>
+    </div>
+    <div class="talk" aria-live="polite">
+      @for (line of talk(); track $index) {
+        <div [class.mine]="line.mine">{{ line.text }}</div>
+      }
+    </div>
+    <form (ngSubmit)="send()">
+      <input
+        txInput
+        name="reply"
+        size="small"
+        aria-label="Reply to Dave"
+        autocomplete="off"
+        maxlength="80"
+        [fluid]="true"
+        [(ngModel)]="draft"
+      />
+      <button txButton type="submit" size="small" severity="success">Uh-oh!</button>
+    </form>
+  </div>
+} @else if (unread()) {
+  <button type="button" class="alert" (click)="read()">
+    <retro-sprite name="flower" [scale]="4" />
+    <span>UH-OH!<br />Message from Dave ({{ unread() }})</span>
+  </button>
+}

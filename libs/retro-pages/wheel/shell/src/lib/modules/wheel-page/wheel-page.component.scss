@@ -1,0 +1,51 @@
+.show {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6px;
+  border: 10px ridge #ffcc00;
+  background: repeating-conic-gradient(#330066 0 15deg, #550099 0 30deg);
+}
+.stand {
+  position: relative;
+}
+.pointer {
+  position: absolute;
+  top: -14px;
+  left: calc(50% - 16px);
+  z-index: 1;
+  border: 16px solid transparent;
+  border-top: 32px solid #ffffff;
+  filter: drop-shadow(2px 2px 0 #000000);
+}
+.wheel {
+  position: relative;
+  width: 310px;
+  height: 310px;
+  border: 10px solid #ffffff;
+  border-radius: 50%;
+  transition: rotate 4s cubic-bezier(0.12, 0.7, 0.15, 1);
+}
+.wheel span {
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 50px);
+  width: 100px;
+  height: 137px;
+  color: #000000;
+  font:
+    17px Impact,
+    sans-serif;
+  text-align: center;
+  transform-origin: 50% 137px;
+}
+.answer {
+  min-height: 58px;
+  padding: 10px;
+  border: 6px double #ff0000;
+  background: #ffffff;
+  color: #cc0000;
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+}

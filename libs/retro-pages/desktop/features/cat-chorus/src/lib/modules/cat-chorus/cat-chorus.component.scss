@@ -1,0 +1,32 @@
+:host {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  height: 84px;
+  padding-bottom: 6px;
+  border-block: 6px ridge #ff00ff;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff0000 0 60px,
+    #ffff00 60px 120px,
+    #00ff00 120px 180px,
+    #00ffff 180px 240px
+  );
+  overflow: hidden;
+}
+span {
+  animation: dance 0.6s ease-in-out infinite alternate;
+}
+@keyframes dance {
+  from {
+    transform: translateY(0) rotate(-14deg);
+  }
+  to {
+    transform: translateY(-22px) rotate(14deg) scaleX(-1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  span {
+    animation: none;
+  }
+}

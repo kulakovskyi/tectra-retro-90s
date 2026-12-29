@@ -1,0 +1,7 @@
+<retro-window title="Dot Matrix Printer (LPT1)" [width]="360" (closed)="closed.emit()">
+  <pre>{{ printed() }}</pre>
+  <div class="machine">
+    <span aria-live="polite">{{ status() }}</span>
+    <button txButton size="small" severity="danger" (click)="print()">HIT IT</button>
+  </div>
+</retro-window>

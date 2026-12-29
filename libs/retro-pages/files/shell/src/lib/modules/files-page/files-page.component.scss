@@ -1,0 +1,20 @@
+.file {
+  color: #0000ff;
+  font-family: 'Courier New', monospace;
+  text-decoration: underline;
+}
+.about {
+  display: block;
+  line-height: 1.2;
+  white-space: normal;
+}
+.download {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.download p {
+  min-height: 48px;
+  margin: 8px 0 0;
+}

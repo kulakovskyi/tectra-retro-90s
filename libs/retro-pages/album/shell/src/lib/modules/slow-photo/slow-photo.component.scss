@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+canvas {
+  display: block;
+  width: 100%;
+  border: 10px ridge #ffcc00;
+  background: #808080;
+  image-rendering: pixelated;
+}
+.speed {
+  padding: 2px;
+  background: #000000;
+  color: #00ff00;
+  font:
+    bold 13px 'Courier New',
+    monospace;
+  text-align: center;
+}

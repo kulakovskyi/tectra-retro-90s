@@ -1,0 +1,20 @@
+<h2><retro-sprite name="disk" /> QUEST “RETURN THE FLOPPY” <retro-sprite name="disk" /></h2>
+<div class="screen" [style.background]="scene().color">
+  <retro-sprite [name]="scene().sprite" [scale]="10" />
+  <div aria-live="polite">
+    <div class="title">{{ scene().title }}</div>
+    <p>{{ scene().text }}</p>
+  </div>
+</div>
+<div class="choices">
+  @for (choice of choices(); track choice.text) {
+    <button txButton severity="info" (click)="choose(choice)">► {{ choice.text }}</button>
+  } @empty {
+    <button txButton size="large" severity="danger" (click)="restart()">LOSE THE FLOPPY AGAIN</button>
+  }
+</div>
+<div class="bag">
+  <b>POCKETS:</b>
+  <tx-tag-list severity="danger" emptyText="empty, just a gum wrapper" [tags]="pockets()" />
+  <span>Moves: {{ progress().steps }}</span>
+</div>

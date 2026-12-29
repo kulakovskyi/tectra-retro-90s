@@ -1,0 +1,35 @@
+<h2><retro-sprite name="heart" /> FIND A FRIEND <retro-sprite name="heart" /></h2>
+<p class="center"><b>10 lonely objects in YOUR area want to be friends!</b></p>
+@if (profile(); as person) {
+  <div class="card">
+    <div class="photo"><retro-sprite [name]="person.sprite" [scale]="10" /></div>
+    <div class="about">
+      <div class="name">{{ person.name }}</div>
+      <i>{{ person.age }}</i>
+      <p>“{{ person.bio }}”</p>
+      <div class="likes">
+        @for (like of person.likes; track $index) {
+          <tx-tag severity="danger" [value]="like" />
+        }
+      </div>
+    </div>
+  </div>
+  <p class="center">
+    <button txButton size="large" severity="secondary" (click)="pass()">EWW, NEXT</button>
+    <button txButton size="large" severity="danger" (click)="like(person)">♥ BE MY FRIEND ♥</button>
+  </p>
+} @else {
+  <div class="card over">
+    <p>That was everybody. Seriously, there are only 10.</p>
+    <button txButton size="large" severity="danger" (click)="index.set(0)">LOWER MY STANDARDS</button>
+  </div>
+}
+<h3>YOUR FRIENDS ({{ matches().length }})</h3>
+@for (match of friends(); track match.name) {
+  <div class="match">
+    <retro-sprite [name]="match.sprite" [scale]="2" />
+    <b>{{ match.name }}:</b> {{ match.line }}
+  </div>
+} @empty {
+  <p class="center">Nobody yet. Mittens saw that.</p>
+}

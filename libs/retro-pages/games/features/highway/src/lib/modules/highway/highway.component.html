@@ -1,0 +1,17 @@
+<div class="score">
+  <span>DELIVERED: {{ delivered() }} / 3</span>
+  <span>LEVEL {{ level() }}</span>
+  <span>LIVES: {{ '♥'.repeat(lives()) }}</span>
+</div>
+<canvas #canvas width="494" height="380" role="img" aria-label="The information superhighway"></canvas>
+<p aria-live="polite">{{ message() }}</p>
+<div class="buttons">
+  <button txButton severity="success" (click)="start()">
+    {{ running() ? 'RESTART' : 'HIT THE ROAD' }}
+  </button>
+  @for (key of keys; track key.id) {
+    <button txButton severity="secondary" [attr.aria-label]="key.label" (click)="hop(key.x, key.y)">
+      {{ key.symbol }}
+    </button>
+  }
+</div>

@@ -1,0 +1,8 @@
+<retro-window title="BIG LETTERS PRO" [width]="520" (closed)="closed.emit()">
+  <div class="row">
+    <input txInput aria-label="Text" maxlength="9" [fluid]="true" [(ngModel)]="text" />
+    <button txButton severity="info" (click)="brush.set(brush() + 1)">INK: {{ ink() }}</button>
+    <button txButton severity="success" (click)="copy()">COPY</button>
+  </div>
+  <pre>{{ art() }}</pre>
+</retro-window>

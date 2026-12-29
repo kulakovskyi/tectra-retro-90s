@@ -1,0 +1,18 @@
+<retro-window title="K-DOS Prompt" [width]="540" (closed)="closed.emit()">
+  <div #screen class="screen" role="log" aria-label="K-DOS screen">
+    <pre>{{ text() }}</pre>
+    <form (ngSubmit)="enter()">
+      <label for="kdos-line">C:\KEVIN></label>
+      <input
+        #line
+        id="kdos-line"
+        name="line"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        maxlength="60"
+        [(ngModel)]="command"
+      />
+    </form>
+  </div>
+</retro-window>

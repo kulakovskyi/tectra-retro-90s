@@ -1,0 +1,45 @@
+<div class="logo" aria-label="KevinSeek">
+  @for (letter of letters; track $index) {
+    <span [style.color]="colors[$index % 6]" [style.rotate.deg]="$index % 2 ? 9 : -9">{{ letter }}</span>
+  }
+</div>
+<p class="center"><b>We searched ALL 14 web sites so you do not have to!</b></p>
+<form (ngSubmit)="search()">
+  <input
+    txInput
+    name="query"
+    aria-label="Search the web"
+    autocomplete="off"
+    maxlength="60"
+    [fluid]="true"
+    [(ngModel)]="query"
+  />
+  <button txButton type="submit" severity="danger">SEEK!</button>
+  <button txButton severity="info" type="button" (click)="sleepy()">I’M FEELING SLEEPY</button>
+</form>
+@if (busy()) {
+  <div class="busy" role="status">
+    <tx-progress-spinner ariaLabel="Searching" /> Asking Dave... Asking Dave’s brother...
+  </div>
+} @else if (hits().length) {
+  <p class="stats">Found {{ hits().length }} of about 14 pages in {{ seconds() }} minutes.</p>
+  @for (hit of hits(); track $index) {
+    <div class="hit">
+      <button type="button" (click)="follow(hit)">{{ hit.title }}</button>
+      <div>{{ hit.text }}</div>
+      <small>{{ hit.address }}</small>
+    </div>
+  }
+} @else {
+  <h3>THE WHOLE WEB BY CATEGORY</h3>
+  <div class="directory">
+    @for (entry of directory; track entry.name) {
+      <div>
+        <button type="button" (click)="query.set(entry.name); search()">
+          {{ entry.name }}
+        </button>
+        <small>{{ entry.items }}</small>
+      </div>
+    }
+  </div>
+}

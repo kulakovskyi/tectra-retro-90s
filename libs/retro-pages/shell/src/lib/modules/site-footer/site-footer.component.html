@@ -1,0 +1,10 @@
+<footer>
+  <div class="badges">
+    @for (badge of badges; track badge.text) {
+      <span class="badge" [style.background]="badge.background" [style.color]="badge.color">{{ badge.text }}</span>
+    }
+  </div>
+  <p>© 1997 Kevin. All rights reserved, even the left ones. <small>* not guaranteed</small></p>
+  <button txButton severity="info" (click)="chaos.open('printer')">PRINT THIS SITE</button>
+  <button txButton severity="danger" (click)="chaos.runVirus()">DO NOT PRESS!!!</button>
+</footer>

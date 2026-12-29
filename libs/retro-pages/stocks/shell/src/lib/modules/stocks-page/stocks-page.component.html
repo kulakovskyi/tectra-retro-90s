@@ -1,0 +1,56 @@
+<h2>FLOPPY STOCK EXCHANGE</h2>
+<p class="center"><b>Trade things that do not matter for BUTTONS (the shirt kind)!</b></p>
+<div class="ticker" aria-live="polite">BREAKING: {{ news() }}</div>
+<div class="board">
+  <tx-line-chart
+    ariaLabel="Prices of floppies, meows and irons in buttons"
+    curve="step"
+    legendAlign="center"
+    [series]="series()"
+    [categories]="categories()"
+    [height]="280"
+    [area]="false"
+    [toolbar]="false"
+    [live]="true"
+  />
+</div>
+<div class="goods">
+  @for (good of goods; track good.id) {
+    <div class="good">
+      <retro-sprite [name]="good.sprite" [scale]="3" />
+      <strong>{{ good.id }}</strong>
+      <div class="price" [class.down]="change(good.id) < 0">
+        {{ change(good.id) < 0 ? '▼' : '▲' }} {{ price(good.id) }}
+      </div>
+      <small>You have {{ owned()[good.id] ?? 0 }}</small>
+      <div class="deal">
+        <button
+          txButton
+          size="small"
+          severity="success"
+          [disabled]="buttons() < price(good.id)"
+          [attr.aria-label]="'Buy ' + good.name"
+          (click)="buy(good.id)"
+        >
+          BUY
+        </button>
+        <button
+          txButton
+          size="small"
+          severity="danger"
+          [disabled]="!owned()[good.id]"
+          [attr.aria-label]="'Sell ' + good.name"
+          (click)="sell(good.id)"
+        >
+          SELL
+        </button>
+      </div>
+    </div>
+  }
+</div>
+<div class="purse">
+  <span>BUTTONS: {{ buttons() }}</span>
+  <span>WORTH: {{ worth() }}</span>
+  <button txButton size="small" severity="secondary" (click)="bankrupt()">ASK GRANDMA FOR A BAILOUT</button>
+</div>
+<p class="center"><small>Not real. Not advice. Not even good buttons.</small></p>

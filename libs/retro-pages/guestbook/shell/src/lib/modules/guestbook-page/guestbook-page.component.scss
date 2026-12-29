@@ -1,0 +1,43 @@
+form {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 8px groove #00ff00;
+  background: #ff99ff;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.send {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.entry {
+  margin-bottom: 12px;
+  border: 5px ridge #ff6600;
+  background: #ffffff;
+}
+.entry-odd {
+  background: #ccff00;
+}
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: #0000ff;
+  color: #ffff00;
+}
+.entry p {
+  margin: 8px;
+  overflow-wrap: anywhere;
+}
+.stars {
+  display: block;
+  padding: 0 8px 4px;
+  color: #ff0000;
+}

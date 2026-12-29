@@ -1,0 +1,16 @@
+<retro-window title="Calculator (probably)" [width]="250" (closed)="closed.emit()">
+  <output class="display" aria-live="polite">{{ display() }}</output>
+  <div class="note">{{ note() }}</div>
+  <div class="keys">
+    @for (key of keys; track key) {
+      <button
+        txButton
+        size="small"
+        [severity]="key === '=' || key === 'C' ? 'danger' : 'secondary'"
+        (click)="press(key)"
+      >
+        {{ key }}
+      </button>
+    }
+  </div>
+</retro-window>

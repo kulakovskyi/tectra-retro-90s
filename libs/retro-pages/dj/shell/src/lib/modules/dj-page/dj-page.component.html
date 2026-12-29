@@ -1,0 +1,41 @@
+<h2><retro-sprite name="note" /> BE YOUR OWN DJ <retro-sprite name="note" /></h2>
+<div class="desk">
+  <div class="reel" [class.spin]="playing()" aria-hidden="true"></div>
+  <div class="center">
+    <tx-knob ariaLabel="Tempo" [size]="92" [min]="60" [max]="200" [(ngModel)]="bpm" />
+    <div>BEATS PER MINUTE</div>
+  </div>
+  <div class="reel" [class.spin]="playing()" aria-hidden="true"></div>
+</div>
+<div class="grid">
+  @for (row of rows; track row.id; let line = $index) {
+    <button type="button" class="name" [style.background]="row.color" (click)="player.hit(row.id)">
+      {{ row.label }}
+    </button>
+    @for (step of steps; track step) {
+      <button
+        type="button"
+        class="step"
+        [class.quarter]="step % 4 === 0"
+        [class.now]="playing() && step === position()"
+        [style.background]="pattern()[line][step] === 'x' ? row.color : null"
+        [attr.aria-label]="row.label + ', , step ' + (step + 1)"
+        [attr.aria-pressed]="pattern()[line][step] === 'x'"
+        (click)="toggle(line, step)"
+      ></button>
+    }
+  }
+</div>
+<p class="center">
+  <button txButton size="large" [severity]="playing() ? 'danger' : 'success'" (click)="playing() ? stop() : start()">
+    {{ playing() ? 'ENOUGH!' : 'DROP IT!' }}
+  </button>
+  <button txButton severity="info" (click)="load('euro')">EURO BEAT</button>
+  <button txButton severity="info" (click)="load('cats')">CAT CHOIR</button>
+  <button txButton severity="info" (click)="load('modem')">MODEM TECHNO</button>
+  <button txButton severity="help" (click)="mess()">CHAOS</button>
+  <button txButton severity="secondary" (click)="empty()">SILENCE</button>
+</p>
+<p class="center">
+  <b>The neighbors are: {{ patience() }}</b>
+</p>

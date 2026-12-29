@@ -1,0 +1,43 @@
+:host {
+  display: grid;
+  width: 460px;
+  margin: 0 auto;
+  justify-items: center;
+}
+tx-progress-bar {
+  width: 100%;
+}
+.score {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 10px;
+  background: #006600;
+  color: #ffff00;
+  font:
+    22px Impact,
+    sans-serif;
+}
+.lawn {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  background: repeating-linear-gradient(90deg, #33cc00 0 12px, #22aa00 12px 24px);
+}
+.hole {
+  display: grid;
+  height: 98px;
+  padding: 0;
+  place-items: center;
+  border: 5px solid #553300;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #000000 40%, #442200);
+  cursor: crosshair;
+}
+p {
+  min-height: 24px;
+  margin: 8px 0;
+  font-weight: bold;
+}

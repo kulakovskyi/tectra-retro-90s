@@ -1,0 +1,46 @@
+<h2 class="blink">~*~ WeLcOmE, sTrAnGeR!!! ~*~</h2>
+<p class="hello">
+  My name is <span class="rainbow big">KEVIN</span> and this is my <u>home page</u>! I made it
+  <b style="color: #ff0000">MYSELF</b> in <i>Notepad</i> in 3 nights while the phone was free. I have
+  <b style="color: #008000">EVERYTHING</b> here: files, jokes, cat photos and MUSIC!
+</p>
+<div class="construction">
+  <retro-sprite name="worker" [scale]="5" />
+  <div>
+    <div class="construction-title">UNDER CONSTRUCTION</div>
+    Grand opening on February 31, 1998
+  </div>
+  <retro-sprite name="worker" [scale]="5" />
+</div>
+<h3>SITE NEWS</h3>
+<table class="news">
+  <tbody>
+    @for (item of news; track item.date) {
+      <tr>
+        <td>{{ item.date }}</td>
+        <td>
+          {{ item.text }}
+          @if ($first) {
+            <tx-tag class="blink" value="NEW!!!" severity="danger" />
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+<retro-fire />
+<retro-banner-ad [first]="1" />
+<h3>NEW STUFF TO TOUCH</h3>
+<div class="shelf">
+  @for (item of shelf; track item.page) {
+    <button type="button" class="tile" [style.background]="item.color" (click)="navigation.go(item.page)">
+      <retro-sprite [name]="item.sprite" [scale]="4" />
+      {{ item.text }}
+    </button>
+  }
+</div>
+<p class="center">
+  <b>Do not leave just like that!</b><br />
+  <button txButton size="large" severity="success" (click)="navigation.go('guestbook')">SIGN MY GUESTBOOK!</button>
+  <button txButton size="large" severity="info" (click)="navigation.go('files')">GET FILES!</button>
+</p>

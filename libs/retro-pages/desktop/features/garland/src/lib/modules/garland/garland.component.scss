@@ -1,0 +1,31 @@
+:host {
+  display: flex;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 8px;
+  border-top: 4px solid #006600;
+  background: #000000;
+}
+i {
+  width: 13px;
+  height: 20px;
+  border-radius: 40% 40% 50% 50%;
+  background: var(--bulb);
+  box-shadow: 0 0 10px 3px var(--bulb);
+  animation: bulb 1.4s steps(1) infinite;
+}
+.odd {
+  margin-top: 7px;
+  animation-delay: -0.7s;
+}
+@keyframes bulb {
+  50% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  i {
+    animation: none;
+  }
+}

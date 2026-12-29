@@ -1,0 +1,26 @@
+.card {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  margin-top: 12px;
+  padding: 22px;
+  border: 12px ridge #00ffcc;
+  background: repeating-linear-gradient(45deg, #ffccff 0 24px, #ccffff 24px 48px);
+}
+.result {
+  justify-items: center;
+  text-align: center;
+}
+.result p {
+  margin: 0;
+  padding: 10px;
+  background: #ffffff;
+  font-weight: bold;
+}
+.title {
+  color: #cc0099;
+  font:
+    30px/1.1 Impact,
+    sans-serif;
+  text-shadow: 2px 2px 0 #ffffff;
+}

@@ -1,0 +1,17 @@
+<retro-window title="KEVIN ANTIVIRUS PLATINUM" [width]="410" (closed)="closed.emit()">
+  <div class="shield">{{ done() ? 'YOU ARE 3% SAFE!' : 'SCANNING...' }}</div>
+  <tx-progress-bar ariaLabel="Scan" severity="danger" [value]="percent()" [showValue]="true" />
+  <div class="path">{{ file() }}</div>
+  <div class="threats" aria-live="polite">
+    @for (threat of threats(); track threat) {
+      <div>☠ {{ threat }}</div>
+    } @empty {
+      <div>No threats yet. How boring.</div>
+    }
+  </div>
+  <div class="row">
+    <button txButton size="small" severity="danger" [disabled]="!done()" (click)="clean()">QUARANTINE THE CAT</button>
+    <button txButton size="small" severity="secondary" (click)="scan()">SCAN AGAIN</button>
+  </div>
+  <small aria-live="polite">{{ note() }}</small>
+</retro-window>

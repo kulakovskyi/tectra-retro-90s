@@ -1,0 +1,47 @@
+.room {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 14px;
+  padding: 14px;
+  border: 12px ridge #cc66ff;
+  background: repeating-linear-gradient(90deg, #ffccff 0 22px, #ff99ee 22px 44px);
+}
+.mirror {
+  border: 12px ridge #ffcc00;
+  background: repeating-conic-gradient(#66ffff 0 20deg, #99ff99 0 40deg);
+}
+canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.closet {
+  display: grid;
+  align-content: space-between;
+  gap: 6px;
+}
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 4px;
+  background: #ffffff;
+  font-weight: bold;
+  text-align: center;
+}
+small {
+  display: block;
+  color: #cc0099;
+}
+.verdict {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 60px;
+  margin-top: 12px;
+  padding: 8px;
+  border: 5px dashed #ff0000;
+  background: #ffff99;
+  font-weight: bold;
+}

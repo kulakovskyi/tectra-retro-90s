@@ -1,0 +1,83 @@
+.oven {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 14px;
+  padding: 18px;
+  border: 10px outset #dddddd;
+  background: #bbbbbb;
+}
+.boom {
+  background: repeating-conic-gradient(#ffff00 0 15deg, #ff3300 0 30deg);
+}
+.door {
+  display: grid;
+  height: 240px;
+  place-items: center;
+  border: 14px ridge #444444;
+  background: radial-gradient(#222222 1px, #000000 2px) 0 0 / 7px 7px;
+}
+.on {
+  background: radial-gradient(circle, #ffee88, #cc6600);
+}
+.spin {
+  animation: plate 2s linear infinite;
+}
+.controls {
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+}
+output {
+  width: 100%;
+  padding: 4px;
+  background: #001100;
+  color: #00ff00;
+  font:
+    bold 34px 'Courier New',
+    monospace;
+  text-align: center;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin: 12px 0;
+}
+.shelf button {
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border: 5px outset #ffffff;
+  background: #ffcc99;
+  color: #330000;
+  cursor: pointer;
+  font:
+    bold 13px 'Comic Sans MS',
+    cursive;
+}
+.shelf button[aria-pressed='true'] {
+  border-style: inset;
+  background: #ffff00;
+}
+.report {
+  min-height: 66px;
+  padding: 12px;
+  border: 6px double #ff0000;
+  background: #ffffff;
+  color: #cc0000;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+@keyframes plate {
+  50% {
+    transform: scaleX(-1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

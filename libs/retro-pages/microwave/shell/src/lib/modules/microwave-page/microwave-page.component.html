@@ -1,0 +1,39 @@
+<h2>MICROWAVE SIMULATOR 97</h2>
+<p class="center"><b>Science in your kitchen! Do NOT try this in your kitchen!</b></p>
+<div class="oven" [class.boom]="state() === 'boom'">
+  <div class="door" [class.on]="state() === 'cooking'">
+    <div class="plate" [class.spin]="state() === 'cooking'">
+      @if (state() === 'boom') {
+        <retro-sprite name="skull" [scale]="9" />
+      } @else {
+        <retro-sprite [name]="snack().sprite" [scale]="8" />
+      }
+    </div>
+  </div>
+  <div class="controls">
+    <output>{{ state() === 'cooking' ? left() : seconds() }}</output>
+    <tx-knob
+      ariaLabel="Seconds"
+      [size]="84"
+      [min]="1"
+      [max]="60"
+      [readonly]="state() === 'cooking'"
+      [(ngModel)]="seconds"
+    />
+    <button txButton severity="success" [disabled]="state() === 'cooking'" (click)="cook()">COOK</button>
+  </div>
+</div>
+<div class="shelf" role="group" aria-label="What to cook">
+  @for (item of snacks; track item.name) {
+    <button
+      type="button"
+      [attr.aria-pressed]="snack() === item"
+      [disabled]="state() === 'cooking'"
+      (click)="choose(item)"
+    >
+      <retro-sprite [name]="item.sprite" [scale]="3" />
+      {{ item.name }}
+    </button>
+  }
+</div>
+<div class="report" aria-live="polite">{{ report() }}</div>

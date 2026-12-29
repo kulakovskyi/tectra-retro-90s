@@ -1,0 +1,53 @@
+{
+  "name": "retro-90s",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --port 4397",
+    "build": "ng build",
+    "lint": "eslint .",
+    "structure": "node scripts/check-structure.mjs",
+    "format": "prettier --write .",
+    "check": "npm run structure && npm run lint && npm run build",
+    "build:pages": "ng build --base-href /tectra-retro-90s/"
+  },
+  "dependencies": {
+    "@angular/cdk": "^22.3.3",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/forms": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@angular/router": "^22.3.3",
+    "@tectra-ng/blocks": "^0.4.11",
+    "@tectra-ng/charts": "^0.4.11",
+    "@tectra-ng/core": "^0.4.11",
+    "@tectra-ng/icons": "^0.4.11",
+    "@tectra-ng/qr": "^0.4.11",
+    "@tectra-ng/themes": "^0.4.11",
+    "@tectra-ng/tokens": "^0.4.11",
+    "@tectra-ng/ui": "^0.4.11",
+    "@tectra-ng/utils": "^0.4.11",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.3",
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "^22.9.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.79.0"
+  },
+  "description": "The trashiest home page of 1997, built with Angular and tectra",
+  "license": "MIT",
+  "homepage": "https://kulakovskyi.github.io/tectra-retro-90s/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kulakovskyi/tectra-retro-90s.git"
+  }
+}

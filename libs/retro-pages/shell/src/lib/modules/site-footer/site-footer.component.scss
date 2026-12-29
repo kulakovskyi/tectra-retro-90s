@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+footer {
+  padding: 12px;
+  background: #000080;
+  color: #00ffff;
+  text-align: center;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 40px;
+  border: 3px outset #ffffff;
+  font:
+    bold 11px/1.1 Verdana,
+    sans-serif;
+}
+
+footer button {
+  margin: 0 4px;
+}

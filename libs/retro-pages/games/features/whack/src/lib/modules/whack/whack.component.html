@@ -1,0 +1,18 @@
+<div class="score">
+  <span>WHACKED: {{ score() }}</span>
+  <span>BEST: {{ best() }}</span>
+</div>
+<div class="lawn">
+  @for (hole of holes; track hole) {
+    <button type="button" class="hole" [attr.aria-label]="label(hole)" (click)="hit(hole)">
+      @if (up() === hole) {
+        <retro-sprite [name]="cat() ? 'cat' : 'clip'" [scale]="5" />
+      }
+    </button>
+  }
+</div>
+<tx-progress-bar ariaLabel="Time left" severity="danger" [value]="time()" [max]="30" />
+<p aria-live="polite">{{ message() }}</p>
+<button txButton size="large" severity="danger" (click)="start()">
+  {{ time() ? 'RESTART' : 'BONK TIME!' }}
+</button>

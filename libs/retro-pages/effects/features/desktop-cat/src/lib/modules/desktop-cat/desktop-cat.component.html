@@ -1,0 +1,12 @@
+<button
+  type="button"
+  aria-label="Pet Mittens"
+  [style.transform]="'translateX(' + x() + 'px)'"
+  [style.transition-duration.s]="pace()"
+  (click)="pet()"
+>
+  @if (word()) {
+    <span>{{ word() }}</span>
+  }
+  <retro-sprite name="cat" [scale]="3" [class.right]="right()" />
+</button>

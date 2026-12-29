@@ -1,0 +1,46 @@
+:host {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+canvas {
+  border: 10px ridge #cc99ff;
+}
+.side {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  width: 220px;
+}
+.panel {
+  display: grid;
+  padding: 4px 10px;
+  border: 5px outset #ffffff;
+  background: #330066;
+  color: #ffff00;
+  font:
+    15px Impact,
+    sans-serif;
+}
+b {
+  color: #00ff00;
+  font:
+    26px/1 Impact,
+    sans-serif;
+}
+strong {
+  color: #ff99ff;
+}
+p {
+  min-height: 44px;
+  margin: 0;
+  font-weight: bold;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.keys button {
+  padding-inline: 0;
+}

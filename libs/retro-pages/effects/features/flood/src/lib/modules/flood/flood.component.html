@@ -1,0 +1,11 @@
+<div class="water">
+  <div class="wave"></div>
+  @for (thing of things; track $index) {
+    <span [style.left.%]="thing.left" [style.top.px]="thing.top" [style.animation-delay.s]="thing.delay">
+      <retro-sprite [name]="thing.sprite" [scale]="4" />
+    </span>
+  }
+  @for (bubble of bubbles; track bubble) {
+    <i [style.left.%]="(bubble * 37) % 100" [style.animation-delay.s]="(bubble % 7) * 0.5"></i>
+  }
+</div>

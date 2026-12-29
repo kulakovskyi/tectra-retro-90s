@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  border: 5px ridge #ff00ff;
+  background: repeating-radial-gradient(circle, #000000 0 10px, #330066 10px 20px);
+  color: #ffffff;
+  font:
+    bold 12px 'Comic Sans MS',
+    cursive;
+  text-align: center;
+}
+.scene {
+  display: grid;
+  height: 170px;
+  place-items: center;
+  perspective: 420px;
+  overflow: hidden;
+}
+.cube {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  transform-style: preserve-3d;
+  animation: turn 9s linear infinite;
+}
+.cube > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid #ffffff;
+  overflow: hidden;
+}
+.caption {
+  padding: 4px;
+}
+@keyframes turn {
+  to {
+    transform: rotateX(360deg) rotateY(720deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube {
+    transform: rotateX(-24deg) rotateY(34deg);
+    animation: none;
+  }
+}

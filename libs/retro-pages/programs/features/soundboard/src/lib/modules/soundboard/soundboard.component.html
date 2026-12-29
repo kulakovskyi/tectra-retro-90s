@@ -1,0 +1,7 @@
+<retro-window title="ANNOY-O-TRON" [width]="320" (closed)="closed.emit()">
+  <div class="pads">
+    @for (pad of pads; track pad.name) {
+      <button txButton [severity]="pad.severity" (click)="pad.play()">{{ pad.name }}</button>
+    }
+  </div>
+</retro-window>

@@ -1,0 +1,30 @@
+<h2><retro-sprite name="mail" /> GUESTBOOK <retro-sprite name="mail" /></h2>
+<form [formGroup]="form" (ngSubmit)="sign()">
+  <div class="pair">
+    <tx-field label="Your NICKNAME" [required]="true" [messages]="messages">
+      <input txInput formControlName="name" placeholder="XxCoOlGuYxX" maxlength="30" [fluid]="true" />
+    </tx-field>
+    <tx-field label="Mood">
+      <tx-select formControlName="mood" [options]="moods" />
+    </tx-field>
+  </div>
+  <tx-field label="Message to future generations" [required]="true" [messages]="messages">
+    <textarea txInput txTextarea formControlName="text" rows="3" maxlength="300" [fluid]="true"></textarea>
+  </tx-field>
+  <div class="send">
+    <tx-rating formControlName="stars" ariaLabel="Rate the site" />
+    <button txButton type="submit" severity="danger" size="large">SIGN IT!!!</button>
+  </div>
+</form>
+@for (entry of entries(); track entry.id) {
+  <div class="entry" [class.entry-odd]="$odd">
+    <div class="entry-head">
+      <span
+        ><b>{{ entry.name }}</b> ({{ entry.mood }})</span
+      >
+      <span>{{ entry.date }}</span>
+    </div>
+    <p>{{ entry.text }}</p>
+    <span class="stars">{{ '★'.repeat(entry.stars) }}</span>
+  </div>
+}

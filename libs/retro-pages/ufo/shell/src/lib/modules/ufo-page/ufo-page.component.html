@@ -1,0 +1,31 @@
+<h2><retro-sprite name="saucer" /> THE K-FILES <retro-sprite name="saucer" /></h2>
+<p class="center"><b class="blink">THE TRUTH IS OUT TO LUNCH</b></p>
+<div class="board">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    @for (string of strings; track string) {
+      <polyline vector-effect="non-scaling-stroke" [attr.points]="string" />
+    }
+  </svg>
+  @for (clue of clues; track clue.title) {
+    <button
+      type="button"
+      [style.left.%]="clue.x"
+      [style.top.%]="clue.y"
+      [style.rotate.deg]="clue.tilt"
+      [attr.aria-pressed]="current() === clue"
+      (click)="inspect(clue)"
+    >
+      <span class="photo"><retro-sprite [name]="clue.sprite" [scale]="4" /></span>
+      {{ clue.title }}
+    </button>
+  }
+</div>
+<div class="note" aria-live="polite">
+  {{ current()?.text ?? 'Click the evidence. Tell no one. Put on the hat.' }}
+</div>
+<h3>MY LATEST THEORY</h3>
+<div class="theory" aria-live="polite">{{ theory() }}</div>
+<p class="center">
+  <button txButton severity="help" size="large" (click)="connect()">CONNECT THE DOTS</button>
+  <button txButton severity="danger" size="large" (click)="chaos.abduct()">CALL THEM</button>
+</p>

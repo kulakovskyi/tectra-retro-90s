@@ -1,0 +1,34 @@
+<h2><retro-sprite name="tape" /> MIXTAPE MAKER <retro-sprite name="tape" /></h2>
+<p class="center"><b>Say it with music. Or do not say it at all.</b></p>
+<div class="cassette">
+  <div class="label">
+    <span class="side">{{ side() }}</span>
+    <input txInput aria-label="Tape title" maxlength="26" [fluid]="true" [(ngModel)]="title" />
+  </div>
+  <div class="window">
+    <i [class.turning]="playing()"></i>
+    <div class="ribbon"><b [style.width.%]="progress()"></b></div>
+    <i [class.turning]="playing()"></i>
+  </div>
+  <small>LOW BIAS · HIGH FEELINGS · 60 MIN</small>
+</div>
+<div class="songs">
+  @for (slot of slots; track slot) {
+    <label [attr.for]="'song-' + slot">{{ slot + 1 }}.</label>
+    <tx-select
+      [inputId]="'song-' + slot"
+      [options]="tracks"
+      [ngModel]="list()[slot]"
+      (ngModelChange)="put(slot, $event)"
+    />
+    <span>{{ playing() && now() === slot ? '♫ NOW ♫' : '' }}</span>
+  }
+</div>
+<p class="center">
+  <button txButton size="large" severity="success" (click)="playing() ? stop() : play()">
+    {{ playing() ? '■ STOP' : '► PLAY TAPE' }}
+  </button>
+  <button txButton severity="info" (click)="flip()">FLIP THE TAPE</button>
+  <button txButton severity="warn" (click)="rewind()">REWIND WITH A PENCIL</button>
+</p>
+<div class="note" aria-live="polite">{{ message() }}</div>

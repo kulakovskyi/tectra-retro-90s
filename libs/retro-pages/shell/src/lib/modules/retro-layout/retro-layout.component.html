@@ -1,0 +1,58 @@
+@if (session.entered()) {
+  <div class="site" [style.--paper]="settings.paper()">
+    <retro-garland />
+    <header>
+      <retro-globe />
+      <retro-word-art text="KEVIN’S HOMEPAGE" />
+      <retro-globe />
+    </header>
+    <marquee class="ticker" scrollamount="7">
+      ★ WELCOME!!! ★ Best viewed at night while everybody is asleep ★ Update: I added FIRE ★ Looking for a floppy with a
+      blue sticker, please return it!!! ★
+    </marquee>
+    <retro-banner-ad />
+    <div class="columns">
+      <aside class="left">
+        <retro-site-menu />
+        <retro-winlamp />
+        <retro-visitor-counter />
+      </aside>
+      <main>
+        <router-outlet />
+        <retro-banner-ad [first]="2" />
+        <retro-vacancy-wall />
+      </main>
+      <aside class="right">
+        <div class="clock">
+          <div class="box-title">CLOCK</div>
+          <tx-analog-clock [showSeconds]="true" />
+        </div>
+        <div class="new-year">
+          <div class="box-title">NEW YEAR IN</div>
+          <retro-sprite name="tree" [scale]="6" />
+          <tx-countdown format="clock" [target]="newYear" />
+          <small>Get the eggnog!!!</small>
+        </div>
+        <retro-webcam />
+        <retro-cube />
+        <retro-poll />
+        <retro-site-settings />
+      </aside>
+    </div>
+    <retro-chorus />
+    <retro-fire />
+    <retro-site-footer />
+  </div>
+  <retro-taskbar (leave)="session.leave()" />
+  <retro-popup-ads />
+  <retro-pager />
+  @if (chaos.buddy()) {
+    <retro-buddy />
+  }
+  <retro-programs-stage />
+  <retro-effects-stage />
+} @else {
+  <retro-splash (entered)="session.enter()" />
+}
+<tx-toast position="top-center" />
+<retro-cursor-trail [mode]="settings.trail()" />

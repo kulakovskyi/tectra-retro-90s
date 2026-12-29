@@ -1,0 +1,18 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 6px;
+}
+pre {
+  min-height: 150px;
+  margin: 8px 0 0;
+  padding: 8px;
+  border: 3px inset #ffffff;
+  background: #000000;
+  color: #00ff00;
+  font:
+    bold 9px/9px 'Courier New',
+    monospace;
+  overflow: hidden;
+}

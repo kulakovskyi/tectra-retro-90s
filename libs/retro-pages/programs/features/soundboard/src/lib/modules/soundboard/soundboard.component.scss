@@ -1,0 +1,9 @@
+.pads {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.pads button {
+  min-height: 62px;
+  padding-inline: 4px;
+}

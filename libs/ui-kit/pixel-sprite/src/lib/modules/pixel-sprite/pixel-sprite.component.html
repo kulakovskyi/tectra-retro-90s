@@ -1,0 +1,14 @@
+<svg
+  shape-rendering="crispEdges"
+  [attr.viewBox]="'0 0 ' + columns() + ' ' + rows()"
+  [style.width.px]="columns() * scale()"
+  [style.height.px]="rows() * scale()"
+>
+  @for (frame of frames(); track $index) {
+    <g [class]="'frame frame-' + $index">
+      @for (pixel of frame; track $index) {
+        <rect width="1.02" height="1.02" [attr.x]="pixel.x" [attr.y]="pixel.y" [attr.fill]="pixel.fill" />
+      }
+    </g>
+  }
+</svg>

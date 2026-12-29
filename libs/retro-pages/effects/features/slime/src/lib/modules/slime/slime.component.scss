@@ -1,0 +1,53 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 933;
+  overflow: hidden;
+  pointer-events: none;
+}
+i {
+  position: absolute;
+  top: 0;
+  width: 4.4%;
+  border-radius: 0 0 40px 40px;
+  background: linear-gradient(90deg, #33aa00, #99ff33 35%, #66dd00 60%, #227700);
+  box-shadow: 0 6px 0 #115500;
+  transform-origin: top;
+  animation: drip 10s ease-in-out both;
+}
+b {
+  position: absolute;
+  top: 14px;
+  width: 100%;
+  color: #ccff66;
+  font:
+    70px Impact,
+    sans-serif;
+  text-align: center;
+  text-shadow:
+    3px 3px 0 #115500,
+    6px 6px 0 #000000;
+  animation: title 10s both;
+}
+@keyframes drip {
+  0%,
+  100% {
+    transform: scaleY(0);
+  }
+  45%,
+  78% {
+    transform: scaleY(1);
+  }
+}
+@keyframes title {
+  0%,
+  30%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  80% {
+    opacity: 1;
+  }
+}

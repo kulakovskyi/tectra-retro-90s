@@ -1,0 +1,38 @@
+import { MenuPage } from '../types/navigation.interface';
+
+export const HOME_PAGE_ID = 'home';
+
+export const RETRO_PAGES: MenuPage[] = [
+  { id: 'home', label: 'HOME', sprite: 'house', group: 'KEVIN' },
+  { id: 'about', label: 'ABOUT ME', sprite: 'smile' },
+  { id: 'album', label: 'PHOTOS', sprite: 'camera' },
+  { id: 'awards', label: 'AWARDS', sprite: 'cup' },
+  { id: 'jokes', label: 'JOKES', sprite: 'joker' },
+  { id: 'games', label: 'ARCADE', sprite: 'pad', group: 'FUN' },
+  { id: 'quest', label: 'QUEST', sprite: 'disk' },
+  { id: 'wheel', label: 'THE WHEEL', sprite: 'flower' },
+  { id: 'quiz', label: 'QUIZ', sprite: 'smile' },
+  { id: 'fortune', label: 'FORTUNE', sprite: 'ball' },
+  { id: 'microwave', label: 'MICROWAVE', sprite: 'microwave' },
+  { id: 'dress', label: 'DRESS KEVIN', sprite: 'shirt' },
+  { id: 'tv', label: 'TELEVISION', sprite: 'tv' },
+  { id: 'karaoke', label: 'KARAOKE', sprite: 'microphone' },
+  { id: 'mixtape', label: 'MIXTAPE', sprite: 'tape' },
+  { id: 'dj', label: 'BE A DJ', sprite: 'note' },
+  { id: 'comic', label: 'COMICS', sprite: 'skull' },
+  { id: 'paint', label: 'PAINT', sprite: 'brush' },
+  { id: 'mail', label: 'MAIL', sprite: 'mail', group: 'INTERNET' },
+  { id: 'search', label: 'SEARCH', sprite: 'ball' },
+  { id: 'chat', label: 'CHAT ROOM', sprite: 'bubble' },
+  { id: 'dating', label: 'FIND A FRIEND', sprite: 'heart' },
+  { id: 'register', label: 'SIGN UP!!!', sprite: 'form' },
+  { id: 'builder', label: 'MAKE A SITE', sprite: 'computer' },
+  { id: 'shop', label: 'SOFA SHOP', sprite: 'cart' },
+  { id: 'stocks', label: 'EXCHANGE', sprite: 'iron' },
+  { id: 'files', label: 'FILES', sprite: 'disk' },
+  { id: 'guestbook', label: 'GUESTBOOK', sprite: 'mail' },
+  { id: 'links', label: 'LINKS', sprite: 'link' },
+  { id: 'stickers', label: 'STICKERS', sprite: 'cup', group: 'SECRETS' },
+  { id: 'ufo', label: 'THE K-FILES', sprite: 'saucer' },
+  { id: 'secret', label: 'TOP SECRET', sprite: 'lock' },
+];

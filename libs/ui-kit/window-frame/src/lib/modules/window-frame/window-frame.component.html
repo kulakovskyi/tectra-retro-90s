@@ -1,0 +1,18 @@
+<div
+  class="bar"
+  (pointerdown)="grab($event)"
+  (pointermove)="drag($event)"
+  (pointerup)="held = null"
+  (pointercancel)="held = null"
+>
+  {{ title() }}
+  <button
+    type="button"
+    [attr.aria-label]="'Close ' + title()"
+    (pointerdown)="$event.stopPropagation()"
+    (click)="closed.emit()"
+  >
+    ×
+  </button>
+</div>
+<div class="body"><ng-content /></div>

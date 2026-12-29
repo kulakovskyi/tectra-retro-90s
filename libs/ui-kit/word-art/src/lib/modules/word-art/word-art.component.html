@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 150" role="img" [attr.aria-label]="text()">
+  <defs>
+    <path id="word-art-wave" d="M 20 105 Q 190 25 360 90 T 700 85" />
+    <linearGradient id="word-art-rainbow" x1="0" x2="1" y1="0" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#ff0000" />
+      <stop offset="0.17" stop-color="#ff9900" />
+      <stop offset="0.34" stop-color="#ffff00" />
+      <stop offset="0.5" stop-color="#00ff00" />
+      <stop offset="0.67" stop-color="#00ffff" />
+      <stop offset="0.84" stop-color="#ff00ff" />
+      <stop offset="1" stop-color="#ff0000" />
+    </linearGradient>
+  </defs>
+  @for (layer of layers; track layer) {
+    <text class="depth" [attr.transform]="'translate(' + layer + ' ' + layer + ')'">
+      <textPath href="#word-art-wave" textLength="670" lengthAdjust="spacingAndGlyphs">
+        {{ text() }}
+      </textPath>
+    </text>
+  }
+  <text class="face">
+    <textPath href="#word-art-wave" textLength="670" lengthAdjust="spacingAndGlyphs">
+      {{ text() }}
+    </textPath>
+  </text>
+</svg>

@@ -1,0 +1,19 @@
+<div class="box-title">VOTE NOW</div>
+<p><b>How is my site?</b></p>
+@if (voted() === null) {
+  <tx-radio-group ariaLabel="How is my site?" [(ngModel)]="choice">
+    @for (option of options; track option) {
+      <tx-radio-button [value]="$index" [label]="option" />
+    }
+  </tx-radio-group>
+  <button txButton severity="danger" [disabled]="choice() === null" (click)="vote()">VOTE!</button>
+} @else {
+  @for (row of results(); track row.label) {
+    <div class="result">
+      {{ row.label }}
+      <tx-progress-bar [value]="row.percent" [showValue]="true" [color]="row.color" [ariaLabel]="row.label" />
+    </div>
+  }
+  <p>Total votes: {{ total() }}</p>
+  <button txButton severity="secondary" size="small" (click)="voted.set(null)">Vote again (cheat)</button>
+}

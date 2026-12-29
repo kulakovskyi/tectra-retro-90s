@@ -1,0 +1,60 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 934;
+  overflow: hidden;
+  pointer-events: none;
+}
+.monster {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  filter: drop-shadow(16px 16px 0 rgba(0, 0, 0, 0.5));
+  animation:
+    stomp 9s linear both,
+    shake 0.5s steps(2) infinite;
+}
+.roar {
+  position: absolute;
+  top: 12%;
+  width: 100%;
+  color: #ff0000;
+  font:
+    110px Impact,
+    sans-serif;
+  text-align: center;
+  text-shadow:
+    5px 5px 0 #ffff00,
+    10px 10px 0 #000000;
+  animation: roar 9s both;
+}
+@keyframes stomp {
+  from {
+    transform: translateX(105vw);
+  }
+  to {
+    transform: translateX(-110%);
+  }
+}
+@keyframes shake {
+  50% {
+    margin-bottom: 22px;
+  }
+}
+@keyframes roar {
+  0%,
+  30%,
+  62%,
+  100% {
+    transform: scale(0);
+  }
+  36%,
+  56% {
+    transform: scale(1) rotate(-6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    display: none;
+  }
+}

@@ -1,0 +1,42 @@
+.score {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px;
+  background: #000066;
+  color: #00ffff;
+  font:
+    19px Impact,
+    sans-serif;
+}
+.sky {
+  position: relative;
+  height: 340px;
+  border: 8px ridge #00ffff;
+  background: linear-gradient(#000033, #660066 70%, #ff6600);
+  overflow: hidden;
+}
+.sky div {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+}
+.sky span {
+  padding: 1px 6px;
+  background: #000000;
+  color: #ffff00;
+  font:
+    bold 15px 'Courier New',
+    monospace;
+  white-space: nowrap;
+}
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+p {
+  font-weight: bold;
+  text-align: center;
+}

@@ -1,0 +1,8 @@
+<button type="button" [style.background]="banner().background" [style.color]="banner().color" (click)="follow()">
+  <retro-sprite [name]="banner().sprite" [scale]="4" />
+  <span>
+    <strong>{{ banner().title }}</strong>
+    <em>{{ banner().text }}</em>
+  </span>
+  <b class="blink">CLICK!</b>
+</button>

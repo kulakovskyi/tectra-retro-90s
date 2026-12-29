@@ -1,0 +1,16 @@
+<canvas
+  #canvas
+  width="480"
+  height="300"
+  role="img"
+  aria-label="Pong table. You are on the left, Mittens is on the right"
+  (pointermove)="aim($event)"
+></canvas>
+<p aria-live="polite">{{ message() }}</p>
+<div class="buttons">
+  <button txButton severity="success" (click)="start()">
+    {{ running() ? 'AGAIN' : 'SERVE!' }}
+  </button>
+  <button txButton severity="secondary" aria-label="Up" (click)="shift(-40)">▲</button>
+  <button txButton severity="secondary" aria-label="Down" (click)="shift(40)">▼</button>
+</div>

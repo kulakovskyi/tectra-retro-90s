@@ -1,0 +1,18 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 99500;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 30px;
+  background: #000000;
+  color: #ff8800;
+  font:
+    bold 48px/1.2 Arial,
+    sans-serif;
+  text-align: center;
+}
+p {
+  margin: 0;
+}

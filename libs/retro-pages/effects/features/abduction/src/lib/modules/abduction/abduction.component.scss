@@ -1,0 +1,43 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 931;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ship {
+  position: absolute;
+  width: 160px;
+  animation: visit 7s ease-in-out both;
+}
+.beam {
+  width: 260px;
+  margin: -6px 0 0 -50px;
+  background: linear-gradient(rgba(255, 255, 0, 0.85), rgba(0, 255, 0, 0.25));
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  animation: beam 7s linear both;
+}
+@keyframes visit {
+  0% {
+    transform: translate(-120vw, -60vh);
+  }
+  18%,
+  72% {
+    transform: none;
+  }
+  100% {
+    transform: translate(120vw, -90vh);
+  }
+}
+@keyframes beam {
+  0%,
+  18%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  22%,
+  66% {
+    opacity: 1;
+  }
+}

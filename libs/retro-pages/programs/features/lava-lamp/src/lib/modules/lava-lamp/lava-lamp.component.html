@@ -1,0 +1,6 @@
+<retro-window title="Lava 2000" [width]="210" (closed)="closed.emit()">
+  <div class="lamp">
+    <canvas #canvas width="56" height="104" role="img" aria-label="Lava lamp"></canvas>
+  </div>
+  <button txButton size="small" severity="help" (click)="color.set(color() + 1)">CHANGE MOOD</button>
+</retro-window>

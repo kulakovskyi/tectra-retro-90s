@@ -1,0 +1,1 @@
+export const SYMBOLS = 'KEVINMITTENS01XYZQ#$%97';

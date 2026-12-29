@@ -1,0 +1,7 @@
+You are visitor #
+<div class="digits" role="img" [attr.aria-label]="visits()">
+  @for (digit of digits(); track $index) {
+    <span>{{ digit }}</span>
+  }
+</div>
+since September 1, 1997

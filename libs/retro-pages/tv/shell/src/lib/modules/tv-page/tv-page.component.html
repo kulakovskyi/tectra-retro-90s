@@ -1,0 +1,16 @@
+<h2><retro-sprite name="tv" /> TELEVISION <retro-sprite name="tv" /></h2>
+<div class="antenna" aria-hidden="true"></div>
+<div class="set" [class.kicked]="kicked()">
+  <canvas #canvas width="320" height="220" role="img" [attr.aria-label]="channels[channel() - 1]"></canvas>
+  <div class="side">
+    <tx-knob ariaLabel="Channel" [size]="82" [min]="1" [max]="7" [ngModel]="channel()" (ngModelChange)="tune($event)" />
+    <b>CHANNEL</b>
+    <button txButton size="small" severity="secondary" (click)="tune((channel() % 7) + 1)">CLUNK</button>
+    <div class="grill" aria-hidden="true"></div>
+    <small>SUNRISE-307</small>
+  </div>
+</div>
+<p class="center now">Now: “{{ channels[channel() - 1] }}”. Static: {{ noise() }}%</p>
+<p class="center">
+  <button txButton size="large" severity="danger" (click)="kick()">HIT THE TV</button>
+</p>

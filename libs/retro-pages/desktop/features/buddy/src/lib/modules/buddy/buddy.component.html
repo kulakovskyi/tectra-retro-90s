@@ -1,0 +1,10 @@
+@if (visible()) {
+  <div class="speech" aria-live="polite">
+    {{ tips[tip()] }}
+    <div class="buttons">
+      <button txButton size="small" severity="secondary" (click)="nextTip()">Next tip</button>
+      <button txButton size="small" severity="danger" (click)="hide()">Go away!</button>
+    </div>
+  </div>
+  <retro-sprite name="clip" [scale]="6" />
+}

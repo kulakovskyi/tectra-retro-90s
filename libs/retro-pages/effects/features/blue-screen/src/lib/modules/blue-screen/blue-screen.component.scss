@@ -1,0 +1,25 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 99500;
+  display: grid;
+  place-items: center;
+  background: #0000aa;
+  color: #ffffff;
+  cursor: none;
+  font:
+    bold 20px/1.5 'Courier New',
+    monospace;
+}
+.text {
+  max-width: 860px;
+  padding: 24px;
+}
+p:first-child {
+  text-align: center;
+}
+.head {
+  padding: 2px 12px;
+  background: #aaaaaa;
+  color: #0000aa;
+}

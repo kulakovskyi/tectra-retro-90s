@@ -1,0 +1,54 @@
+@for (program of chaos.programs(); track program) {
+  @switch (program) {
+    @case ('fishtank') {
+      @defer (on immediate) {
+        <retro-fishtank (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('lava') {
+      @defer (on immediate) {
+        <retro-lava-lamp (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('antivirus') {
+      @defer (on immediate) {
+        <retro-antivirus (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('kdos') {
+      @defer (on immediate) {
+        <retro-kdos (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('calculator') {
+      @defer (on immediate) {
+        <retro-calculator (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('notepad') {
+      @defer (on immediate) {
+        <retro-notepad (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('soundboard') {
+      @defer (on immediate) {
+        <retro-soundboard (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('letters') {
+      @defer (on immediate) {
+        <retro-big-letters (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('tasks') {
+      @defer (on immediate) {
+        <retro-task-manager (closed)="chaos.close(program)" />
+      }
+    }
+    @case ('printer') {
+      @defer (on immediate) {
+        <retro-printer (closed)="chaos.close(program)" />
+      }
+    }
+  }
+}

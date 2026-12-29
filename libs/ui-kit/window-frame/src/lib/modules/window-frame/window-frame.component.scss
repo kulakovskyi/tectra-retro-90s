@@ -1,0 +1,31 @@
+:host {
+  position: fixed;
+  border: 4px outset #ffffff;
+  background: #c0c0c0;
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.6);
+  color: #000000;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  background: linear-gradient(90deg, #000080, #00aaaa);
+  color: #ffffff;
+  cursor: move;
+  font:
+    bold 13px Tahoma,
+    sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+button {
+  width: 22px;
+  padding: 0;
+  border: 2px outset #ffffff;
+  background: #c0c0c0;
+  cursor: pointer;
+}
+.body {
+  padding: 8px;
+}

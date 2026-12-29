@@ -1,0 +1,26 @@
+:host {
+  display: inline-block;
+  line-height: 0;
+  vertical-align: middle;
+}
+.frame {
+  animation: sprite-frame 1s steps(1) infinite;
+}
+.frame-1 {
+  visibility: hidden;
+  animation-delay: -0.5s;
+}
+@keyframes sprite-frame {
+  0% {
+    visibility: visible;
+  }
+  50%,
+  100% {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    animation: none;
+  }
+}

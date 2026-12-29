@@ -1,0 +1,65 @@
+<retro-cheats />
+@if (chaos.trash() > 1) {
+  <retro-click-bang />
+}
+@if (chaos.cat()) {
+  <retro-desktop-cat />
+}
+@if (chaos.snow()) {
+  <retro-snow />
+}
+@if (chaos.flyers()) {
+  <retro-flyers />
+}
+@if (chaos.flood()) {
+  @defer (on immediate) {
+    <retro-flood (finished)="chaos.flood.set(false)" />
+  }
+}
+@if (chaos.abduction()) {
+  @defer (on immediate) {
+    <retro-abduction (finished)="chaos.abduction.set(false)" />
+  }
+}
+@if (chaos.zilla()) {
+  @defer (on immediate) {
+    <retro-mittenzilla (finished)="chaos.zilla.set(false)" />
+  }
+}
+@if (chaos.slime()) {
+  @defer (on immediate) {
+    <retro-slime (finished)="chaos.slime.set(false)" />
+  }
+}
+@if (chaos.fireworks()) {
+  @defer (on immediate) {
+    <retro-fireworks (finished)="chaos.fireworks.set(false)" />
+  }
+}
+@if (chaos.defrag()) {
+  @defer (on immediate) {
+    <retro-defrag [(visible)]="chaos.defrag" />
+  }
+}
+@if (chaos.storm()) {
+  @defer (on immediate) {
+    <retro-window-storm />
+  }
+}
+@switch (chaos.show()) {
+  @case ('blue-screen') {
+    @defer (on immediate) {
+      <retro-blue-screen (dismissed)="recover('Nothing happened. You imagined it.')" />
+    }
+  }
+  @case ('screensaver') {
+    @defer (on immediate) {
+      <retro-screensaver (woken)="recover('Welcome back! The irons missed you.')" />
+    }
+  }
+  @case ('shutdown') {
+    @defer (on immediate) {
+      <retro-shutdown (restarted)="recover('It started! Just do not touch the cable.')" />
+    }
+  }
+}

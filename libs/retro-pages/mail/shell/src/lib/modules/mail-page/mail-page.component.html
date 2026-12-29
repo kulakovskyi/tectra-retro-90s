@@ -1,0 +1,44 @@
+<h2><retro-sprite name="mail" /> YOU GOT POST! <retro-sprite name="mail" /></h2>
+<div class="client">
+  <div class="folders">
+    <div>
+      <b>Inbox ({{ unread() }})</b>
+    </div>
+    <div>Outbox (0)</div>
+    <div>Spam (9 412)</div>
+    <div>Love letters (0)</div>
+    <button txButton size="small" severity="secondary" (click)="check()">CHECK MAIL</button>
+  </div>
+  <div class="list">
+    @for (letter of inbox(); track letter.id) {
+      <button
+        type="button"
+        [class.unread]="!read().includes(letter.id)"
+        [class.current]="current()?.id === letter.id"
+        (click)="show(letter)"
+      >
+        <span>{{ letter.from }}</span>
+        <span>{{ letter.subject }}</span>
+        @if (!read().includes(letter.id)) {
+          <tx-tag size="small" severity="danger" value="NEW" />
+        }
+      </button>
+    } @empty {
+      <p>You deleted everything. Peace at last. For about a minute.</p>
+    }
+  </div>
+  <div class="letter" aria-live="polite">
+    @if (current(); as letter) {
+      <div class="subject">{{ letter.subject }}</div>
+      <pre>{{ letter.text }}</pre>
+      @if (sending() !== null) {
+        <tx-progress-bar ariaLabel="Sending" [value]="sending() ?? 0" [showValue]="true" />
+      } @else {
+        <button txButton severity="success" (click)="act(letter)">{{ letter.label }}</button>
+        <button txButton severity="danger" (click)="remove(letter)">DELETE</button>
+      }
+    } @else {
+      <p>Pick a letter. Do not open attachments. OK, open them.</p>
+    }
+  </div>
+</div>

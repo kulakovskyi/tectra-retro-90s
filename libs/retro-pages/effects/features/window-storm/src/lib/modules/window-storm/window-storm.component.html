@@ -1,0 +1,12 @@
+@for (item of windows(); track item.id) {
+  <div class="window" [style.left.%]="item.left" [style.top.%]="item.top">
+    <div class="bar">
+      {{ item.title }}
+      <button type="button" [attr.aria-label]="'Close window ' + item.id" (click)="close(item.id)">×</button>
+    </div>
+    <div class="body" [style.background]="item.color">
+      <retro-sprite [name]="item.sprite" [scale]="4" />
+      {{ item.text }}
+    </div>
+  </div>
+}

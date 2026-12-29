@@ -1,0 +1,18 @@
+<button txButton class="start" severity="secondary" [txMenuTrigger]="start">
+  <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> START
+</button>
+<tx-menu
+  #start
+  popup
+  tiered
+  placement="top-start"
+  ariaLabel="Start"
+  [model]="items()"
+  (itemSelected)="run($event.item.id)"
+/>
+<span class="status" aria-hidden="true">{{ status() }}</span>
+<span class="cell online">Online {{ online() }}</span>
+<button type="button" class="cell sound" [attr.aria-pressed]="player.playing()" (click)="toggleSound()">
+  {{ player.playing() ? '♫ MUSIC OFF' : '♫ MUSIC ON' }}
+</button>
+<span class="cell">{{ clock() }}</span>

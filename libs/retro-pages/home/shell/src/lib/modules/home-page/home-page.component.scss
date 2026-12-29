@@ -1,0 +1,70 @@
+.hello {
+  padding: 10px;
+  border: 4px double #ff00ff;
+  background: #ccffcc;
+  font-size: 18px;
+}
+.big {
+  font:
+    34px Impact,
+    sans-serif;
+}
+.construction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 14px;
+  border: 12px solid;
+  border-image: repeating-linear-gradient(-45deg, #ffff00 0 14px, #000000 14px 28px) 12;
+  background: #ff9900;
+  font-weight: bold;
+  text-align: center;
+}
+.construction-title {
+  color: #ffffff;
+  font:
+    25px/1.1 Impact,
+    sans-serif;
+  text-shadow: 2px 2px 0 #000000;
+}
+.news {
+  width: 100%;
+  border: 4px outset #00ffff;
+  background: #00ffff;
+}
+.news td {
+  padding: 6px 8px;
+  border: 2px inset #ffffff;
+  background: #ffffff;
+}
+.news td:first-child {
+  background: #ff00ff;
+  color: #ffff00;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border: 6px outset #ffffff;
+  color: #000080;
+  cursor: pointer;
+  font:
+    bold 15px 'Comic Sans MS',
+    cursive;
+}
+.tile:hover {
+  border-style: inset;
+  filter: invert(1);
+}
+.center button {
+  margin: 8px 4px 0;
+}

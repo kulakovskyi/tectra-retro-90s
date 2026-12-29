@@ -1,0 +1,52 @@
+.card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  min-height: 250px;
+  padding: 14px;
+  border: 12px ridge #ff3399;
+  background:
+    radial-gradient(#ff99cc 6px, transparent 7px) 0 0 / 34px 34px,
+    #ffccee;
+}
+.over {
+  grid-template-columns: 1fr;
+  place-content: center;
+  justify-items: center;
+  font-weight: bold;
+}
+.photo {
+  display: grid;
+  place-items: center;
+  border: 8px solid #ffffff;
+  background: linear-gradient(#66ccff, #9966ff);
+  box-shadow: 5px 5px 0 #000000;
+  overflow: hidden;
+}
+.about {
+  padding: 10px;
+  background: #ffffff;
+}
+.name {
+  color: #cc0066;
+  font:
+    32px/1.1 Impact,
+    sans-serif;
+}
+.likes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.match {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  border: 4px outset #ff99cc;
+  background: #ffffff;
+}
+.center button {
+  margin: 0 4px;
+}

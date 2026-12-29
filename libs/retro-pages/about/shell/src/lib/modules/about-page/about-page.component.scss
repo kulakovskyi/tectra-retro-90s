@@ -1,0 +1,30 @@
+.card {
+  margin-top: 10px;
+  padding: 14px;
+  border: 8px ridge #ffff00;
+}
+.card-me {
+  background: #ff99cc;
+}
+.card-computer {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #000000;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+}
+.card-cat {
+  display: grid;
+  justify-items: center;
+  background: #99ff00;
+  text-align: center;
+}
+.skill {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}

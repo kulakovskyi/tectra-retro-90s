@@ -1,0 +1,24 @@
+<div class="score">
+  <span>SCORE: {{ score() }}</span>
+  <span>WAVE {{ wave() }}</span>
+  <span>LIVES: {{ '♥'.repeat(lives()) }}</span>
+  <span>BEST: {{ best() }}</span>
+</div>
+<canvas
+  #canvas
+  width="480"
+  height="340"
+  role="img"
+  aria-label="Space Iron game field"
+  (pointermove)="aim($event)"
+  (pointerdown)="shoot()"
+></canvas>
+<p aria-live="polite">{{ message() }}</p>
+<div class="buttons">
+  <button txButton severity="success" (click)="start()">
+    {{ running() ? 'AGAIN' : 'LAUNCH!' }}
+  </button>
+  <button txButton severity="secondary" aria-label="Left" (click)="nudge(-40)">◄</button>
+  <button txButton severity="danger" (click)="shoot()">STEAM!</button>
+  <button txButton severity="secondary" aria-label="Right" (click)="nudge(40)">►</button>
+</div>

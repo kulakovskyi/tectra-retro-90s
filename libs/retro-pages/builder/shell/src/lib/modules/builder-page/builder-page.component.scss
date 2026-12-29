@@ -1,0 +1,93 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 10px;
+  padding: 12px;
+  border: 8px groove #ffcc00;
+  background: #ccffcc;
+}
+.switches {
+  display: grid;
+  gap: 6px;
+}
+.browser {
+  margin-top: 12px;
+  border: 6px outset #ffffff;
+  background: #c0c0c0;
+}
+.address {
+  margin: 6px;
+  padding: 3px 8px;
+  border: 2px inset #ffffff;
+  background: #ffffff;
+  color: #000000;
+  font:
+    13px 'Courier New',
+    monospace;
+  overflow-wrap: anywhere;
+}
+.preview {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.preview-title {
+  color: #ffffff;
+  font-size: 42px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-shadow:
+    3px 3px 0 #ff0000,
+    6px 6px 0 #000000;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.row p {
+  flex: 1;
+  margin: 0;
+  padding: 8px;
+  background: #ffff00;
+  color: #0000cc;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.tape {
+  padding: 6px;
+  background: repeating-linear-gradient(-45deg, #ffff00 0 16px, #ff9900 16px 32px);
+  color: #000000;
+  font-weight: bold;
+}
+small {
+  justify-self: center;
+  padding: 2px 8px;
+  background: #000000;
+  color: #00ff00;
+}
+.street {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.street > p {
+  grid-column: 1 / -1;
+}
+.mini {
+  display: grid;
+  height: 90px;
+  margin-bottom: 4px;
+  place-items: center;
+  border: 5px ridge #ffffff;
+  color: #ffffff;
+  overflow: hidden;
+  text-align: center;
+  text-shadow: 2px 2px 0 #000000;
+}
+.center button {
+  margin: 0 4px;
+}

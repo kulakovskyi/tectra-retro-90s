@@ -1,0 +1,19 @@
+<h2>COMIC-O-MATIC</h2>
+<p class="center"><b>A new comic every click! 1 in 40 is funny!</b></p>
+<div class="strip" aria-live="polite">
+  <div class="heading">{{ title() }}</div>
+  @for (panel of panels(); track $index) {
+    <div class="panel" [style.background]="panel.background">
+      <div class="bubble">{{ panel.text }}</div>
+      <div class="bubble reply">{{ panel.reply }}</div>
+      <div class="cast">
+        <retro-sprite [name]="panel.left" [scale]="4" />
+        <retro-sprite class="mirror" [name]="panel.right" [scale]="4" />
+      </div>
+    </div>
+  }
+  <div class="credit">© Kevin Comics. Drawn by nobody. Any resemblance to Dave is Dave.</div>
+</div>
+<p class="center">
+  <button txButton size="large" severity="danger" (click)="next()">NEXT EPISODE!</button>
+</p>

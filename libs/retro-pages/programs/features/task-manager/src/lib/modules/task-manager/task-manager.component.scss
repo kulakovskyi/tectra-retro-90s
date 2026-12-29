@@ -1,0 +1,19 @@
+p {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.task {
+  display: grid;
+  grid-template-columns: 1fr 50px 46px;
+  align-items: center;
+  padding: 5px 8px;
+  border-bottom: 1px dotted #808080;
+  background: #ffffff;
+  font:
+    bold 14px 'Courier New',
+    monospace;
+}
+.total {
+  background: #000080;
+  color: #ffff00;
+}

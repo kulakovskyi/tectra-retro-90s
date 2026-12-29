@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+text {
+  font:
+    64px Impact,
+    'Arial Black',
+    sans-serif;
+}
+.depth {
+  fill: #660099;
+}
+.face {
+  fill: url(#word-art-rainbow);
+  stroke: #ffffff;
+  stroke-width: 1.5px;
+}

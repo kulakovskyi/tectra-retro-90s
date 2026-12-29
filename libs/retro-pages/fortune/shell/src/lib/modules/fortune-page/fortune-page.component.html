@@ -1,0 +1,32 @@
+<h2>☯ MADAME KEVIN’S MAGIC PARLOR ☯</h2>
+<div class="magic">
+  <retro-sprite name="ball" [scale]="9" [class.shake]="thinking()" />
+  <div>
+    <label for="sign">What is your sign?</label>
+    <tx-select inputId="sign" [options]="signs" [(ngModel)]="sign" />
+    <button txButton severity="danger" size="large" [disabled]="thinking()" (click)="predict()">TELL MY FORTUNE</button>
+  </div>
+</div>
+<div class="answer" aria-live="polite">{{ answer() }}</div>
+<div class="nick">
+  <h3>COOL NICKNAME GENERATOR</h3>
+  <div class="row">
+    <input
+      txInput
+      aria-label="Your name"
+      placeholder="Your boring name"
+      maxlength="14"
+      [fluid]="true"
+      [(ngModel)]="name"
+    />
+    <button txButton severity="success" (click)="style.set(style() + 1)">COOLER!</button>
+  </div>
+  <p class="center">
+    @if (nick()) {
+      <tx-tag size="large" severity="danger" [copyable]="true" [value]="nick()" />
+    } @else {
+      Type a name and I will turn you into a HACKER
+    }
+  </p>
+</div>
+<retro-love-meter />

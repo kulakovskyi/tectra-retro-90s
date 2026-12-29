@@ -1,0 +1,59 @@
+.ticker {
+  padding: 6px 10px;
+  background: #000000;
+  color: #ffcc00;
+  font:
+    bold 15px 'Courier New',
+    monospace;
+}
+.board {
+  padding: 10px;
+  border: 10px ridge #00ff00;
+  background: #ffffff;
+}
+.goods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+.good {
+  display: grid;
+  justify-items: center;
+  padding: 8px;
+  border: 6px outset #ffffff;
+  background: #ccffff;
+}
+retro-sprite {
+  min-height: 40px;
+}
+strong {
+  font:
+    22px Impact,
+    sans-serif;
+}
+.price {
+  color: #008800;
+  font:
+    26px/1.1 Impact,
+    sans-serif;
+}
+.down {
+  color: #cc0000;
+}
+.deal {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.purse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #006600;
+  color: #ffff00;
+  font:
+    20px Impact,
+    sans-serif;
+}

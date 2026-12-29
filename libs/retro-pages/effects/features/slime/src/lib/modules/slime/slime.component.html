@@ -1,0 +1,9 @@
+@for (drip of drips; track $index) {
+  <i
+    [style.left.%]="$index * 4"
+    [style.height.vh]="drip.length"
+    [style.animation-duration.s]="drip.speed"
+    [style.animation-delay.s]="drip.delay"
+  ></i>
+}
+<b>YOU GOT SLIMED!</b>

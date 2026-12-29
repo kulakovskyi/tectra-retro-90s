@@ -1,0 +1,82 @@
+<h2><retro-sprite name="form" /> FREE REGISTRATION <retro-sprite name="form" /></h2>
+<p class="center">
+  <b>It takes only 1 minute!*</b><br /><small
+    >* Nobody has ever finished it in 1 minute. Nothing you type is saved or sent.</small
+  >
+</p>
+<tx-progress-bar ariaLabel="Registration" [value]="step()" [max]="4" />
+<div class="form">
+  @switch (step()) {
+    @case (0) {
+      <h3>STEP 1: YOUR LUCKY NUMBER</h3>
+      <p>
+        To prove that you are lucky, set the slider to exactly <b>{{ target }}</b>.
+      </p>
+      <tx-slider ariaLabel="Lucky number" [min]="0" [max]="2000" [(ngModel)]="number" />
+      <div class="big">{{ number() }}</div>
+      <p>{{ warm() }}</p>
+      <button txButton severity="success" [disabled]="number() !== target" (click)="next()">I AM LUCKY</button>
+    }
+    @case (1) {
+      <h3>STEP 2: THE MAGIC WORD</h3>
+      <p>Make up a nonsense word. <b>NOT a real password!</b> Everybody can see it.</p>
+      <input
+        txInput
+        aria-label="Magic word"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="60"
+        [fluid]="true"
+        [(ngModel)]="word"
+      />
+      <div class="rules" aria-live="polite">
+        @for (rule of shown(); track rule.text) {
+          <div [class.ok]="rule.ok">{{ rule.ok ? '✔' : '✘' }} {{ rule.text }}</div>
+        }
+      </div>
+      <button txButton severity="success" [disabled]="!accepted()" (click)="next()">PLEASE LET ME IN</button>
+    }
+    @case (2) {
+      <h3>STEP 3: TERMS AND CONDITIONS</h3>
+      <tx-checkbox
+        label="I do not disagree with not refusing the terms"
+        [ngModel]="terms().a"
+        (ngModelChange)="tick('a', $event)"
+      />
+      <tx-checkbox
+        label="Uncheck this box if you do not want to not get no letters"
+        [ngModel]="terms().b"
+        (ngModelChange)="tick('b', $event)"
+      />
+      <tx-checkbox label="I am not a pigeon" [ngModel]="terms().c" (ngModelChange)="tick('c', $event)" />
+      <tx-checkbox label="I am a little bit of a pigeon" [ngModel]="terms().d" (ngModelChange)="tick('d', $event)" />
+      <p>{{ legal() }}</p>
+      <button txButton severity="success" [disabled]="!agreed()" (click)="next()">WHATEVER, I AGREE</button>
+    }
+    @case (3) {
+      <h3>STEP 4: PROVE THAT YOU ARE HUMAN</h3>
+      <p>Click every picture that contains <b>a feeling of regret</b>.</p>
+      <div class="captcha">
+        @for (picture of pictures; track $index) {
+          <button
+            type="button"
+            [attr.aria-pressed]="regret().includes($index)"
+            [attr.aria-label]="picture"
+            (click)="regretIt($index)"
+          >
+            <retro-sprite [name]="picture" [scale]="4" />
+          </button>
+        }
+      </div>
+      <button txButton severity="success" [disabled]="regret().length < 3" (click)="finish()">
+        I REGRET EVERYTHING
+      </button>
+    }
+    @default {
+      <h3>CONGRATULATIONS!!!</h3>
+      <div class="big">MEMBER #0000001</div>
+      <p>Membership gives you nothing, forever. Your card will arrive by pigeon.</p>
+      <button txButton severity="danger" (click)="again()">REGISTER MY MOM TOO</button>
+    }
+  }
+</div>

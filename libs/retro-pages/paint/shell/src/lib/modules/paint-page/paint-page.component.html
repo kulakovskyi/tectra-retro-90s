@@ -1,0 +1,60 @@
+<h2><retro-sprite name="brush" /> PAINT-O-RAMA 1.0 <retro-sprite name="brush" /></h2>
+<div class="tools">
+  <tx-select-button size="small" ariaLabel="Tool" [allowEmpty]="false" [options]="tools" [(value)]="tool" />
+  <div class="size">
+    <tx-slider ariaLabel="Thickness" [min]="1" [max]="16" [(ngModel)]="size" />
+  </div>
+</div>
+<canvas
+  #canvas
+  width="260"
+  height="170"
+  role="img"
+  aria-label="Canvas: draw with your mouse"
+  (pointerdown)="begin($event)"
+  (pointermove)="move($event)"
+  (pointerup)="end()"
+  (pointercancel)="end()"
+></canvas>
+<div class="palette">
+  @for (swatch of colors; track swatch) {
+    <button
+      type="button"
+      [style.background]="swatch"
+      [attr.aria-label]="'Color ' + swatch"
+      [attr.aria-pressed]="color() === swatch"
+      (click)="color.set(swatch)"
+    ></button>
+  }
+</div>
+@if (tool() === 'stamp') {
+  <div class="stamps">
+    @for (name of stamps; track name) {
+      <button
+        type="button"
+        [attr.aria-label]="'Stamp ' + name"
+        [attr.aria-pressed]="stamp() === name"
+        (click)="stamp.set(name)"
+      >
+        <retro-sprite [name]="name" [scale]="2" />
+      </button>
+    }
+  </div>
+}
+<p class="center">
+  <button txButton severity="secondary" [disabled]="!canUndo()" (click)="undo()">OOPS, UNDO</button>
+  <button txButton severity="danger" (click)="wipe()">WIPE IT ALL</button>
+  <button txButton severity="success" (click)="hang()">HANG IT UP!</button>
+</p>
+<h3>GALLERY OF MASTERPIECES</h3>
+<div class="wall">
+  @for (picture of gallery(); track picture.id) {
+    <figure>
+      <img alt="Masterpiece" [src]="picture.data" />
+      <figcaption>{{ picture.title }}</figcaption>
+      <button txButton size="small" severity="secondary" (click)="burn(picture.id)">BURN IT</button>
+    </figure>
+  } @empty {
+    <p class="center">The wall is empty. Mittens is sad. Draw something!</p>
+  }
+</div>

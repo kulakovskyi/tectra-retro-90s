@@ -1,0 +1,64 @@
+<h2><retro-sprite name="cart" /> SOFA SHOPPING NETWORK <retro-sprite name="cart" /></h2>
+<p class="center"><b>Prices in FLOPPIES! Rate: 1 floppy = 1 floppy.</b></p>
+<div class="goods">
+  @for (good of goods; track good.id) {
+    <div class="good">
+      <tx-tag severity="danger" size="small" [value]="good.tag" />
+      <div class="picture"><retro-sprite [name]="good.sprite" [scale]="4" /></div>
+      <strong>{{ good.name }}</strong>
+      <small>{{ good.about }}</small>
+      <div class="price">{{ good.price ? good.price + ' disks' : 'TAKE IT!' }}</div>
+      <button
+        txButton
+        size="small"
+        severity="success"
+        [attr.aria-label]="'Add to cart: ' + good.name"
+        (click)="take(good)"
+      >
+        ADD TO CART
+      </button>
+    </div>
+  }
+</div>
+<h3>YOUR CART</h3>
+@if (delivery() !== null) {
+  <div class="delivery" aria-live="polite">
+    <div class="sky">
+      <span [style.left.%]="(delivery() ?? 0) * 0.84"><retro-sprite name="pigeon" [scale]="4" /></span>
+    </div>
+    <tx-progress-bar ariaLabel="Delivery" [value]="delivery() ?? 0" [showValue]="true" />
+    <b>{{
+      delivery() === 100
+        ? 'Delivered! To your neighbor, apparently.'
+        : 'The carrier pigeon is on its way, do not blow on the screen...'
+    }}</b>
+  </div>
+}
+@if (rows().length) {
+  <tx-table ariaLabel="Cart" dataKey="id" [value]="rows()" [columns]="columns">
+    <ng-template txTableCell="actions" [txTableCellOf]="rows()" let-row>
+      <button txButton size="small" severity="danger" [attr.aria-label]="'Remove ' + row.name" (click)="drop(row.id)">
+        −1
+      </button>
+    </ng-template>
+  </tx-table>
+  <div class="pay">
+    <input
+      txInput
+      aria-label="Promo code"
+      placeholder="Promo code (ask a hacker)"
+      maxlength="20"
+      [fluid]="true"
+      [(ngModel)]="code"
+    />
+    <div class="total">TOTAL: {{ total() }} disks.</div>
+    <button txButton size="large" severity="danger" (click)="order()">ORDER!</button>
+  </div>
+  @if (discount()) {
+    <p class="center blink">
+      <b>SECRET PROMO CODE! Everything is free, but comes with a meatball.</b>
+    </p>
+  }
+} @else {
+  <p class="center">Empty. There is a hole in the cart and one lonely onion.</p>
+}

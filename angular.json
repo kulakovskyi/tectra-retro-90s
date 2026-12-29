@@ -1,0 +1,53 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "projects": {
+    "retro-90s": {
+      "projectType": "application",
+      "root": "apps/retro-90s",
+      "sourceRoot": "apps/retro-90s/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist",
+            "index": "apps/retro-90s/src/index.html",
+            "browser": "apps/retro-90s/src/main.ts",
+            "tsConfig": "apps/retro-90s/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "styles": ["apps/retro-90s/src/styles.scss"],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "apps/retro-90s/public"
+              }
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "development": {
+              "buildTarget": "retro-90s:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      },
+      "prefix": "retro"
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

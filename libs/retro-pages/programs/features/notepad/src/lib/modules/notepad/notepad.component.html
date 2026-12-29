@@ -1,0 +1,16 @@
+<retro-window title="Notepad - homework.txt" [width]="380" (closed)="closed.emit()">
+  <textarea
+    txInput
+    txTextarea
+    rows="9"
+    aria-label="Notes"
+    maxlength="2000"
+    [fluid]="true"
+    [(ngModel)]="text"
+  ></textarea>
+  <div class="foot">
+    <button txButton size="small" severity="secondary" (click)="text.set('')">New</button>
+    <button txButton size="small" severity="secondary" (click)="walk()">Let the cat type</button>
+    <span aria-live="polite">{{ status() }}</span>
+  </div>
+</retro-window>

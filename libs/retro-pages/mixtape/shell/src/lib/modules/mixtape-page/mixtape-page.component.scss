@@ -1,0 +1,84 @@
+.cassette {
+  display: grid;
+  gap: 12px;
+  width: 440px;
+  margin: 0 auto;
+  padding: 18px;
+  border: 10px outset #666666;
+  border-radius: 18px;
+  background: linear-gradient(#444444, #222222);
+  color: #cccccc;
+  text-align: center;
+}
+.label {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: repeating-linear-gradient(#fff8cc 0 14px, #ff9966 14px 18px);
+}
+.side {
+  background: #cc0000;
+  color: #ffffff;
+  font:
+    34px Impact,
+    sans-serif;
+}
+.window {
+  display: grid;
+  grid-template-columns: 90px 1fr 90px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 30px;
+  border: 5px inset #888888;
+  background: #663311;
+}
+i {
+  width: 84px;
+  height: 84px;
+  border: 12px dashed #ffffff;
+  border-radius: 50%;
+  background: #000000;
+}
+.turning {
+  animation: reel 2s linear infinite;
+}
+.ribbon {
+  height: 26px;
+  background: #000000;
+}
+.ribbon b {
+  display: block;
+  height: 100%;
+  background: #ff9900;
+}
+.songs {
+  display: grid;
+  grid-template-columns: 24px 1fr 92px;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-weight: bold;
+}
+.center button {
+  margin: 3px;
+}
+.note {
+  padding: 10px;
+  border: 4px dotted #cc00cc;
+  background: #ffffff;
+  font-weight: bold;
+  text-align: center;
+}
+@keyframes reel {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turning {
+    animation: none;
+  }
+}

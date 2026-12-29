@@ -1,0 +1,30 @@
+.shield {
+  margin-bottom: 8px;
+  padding: 10px;
+  background: repeating-linear-gradient(45deg, #ffcc00 0 14px, #ff9900 14px 28px);
+  color: #990000;
+  font:
+    28px Impact,
+    sans-serif;
+  text-align: center;
+}
+.path {
+  margin: 6px 0;
+  font:
+    bold 13px 'Courier New',
+    monospace;
+}
+.threats {
+  min-height: 84px;
+  padding: 8px;
+  border: 3px inset #ffffff;
+  background: #ffffff;
+  color: #cc0000;
+  font-size: 13px;
+  font-weight: bold;
+}
+.row {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 4px;
+}

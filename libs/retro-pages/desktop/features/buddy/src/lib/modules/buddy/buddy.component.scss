@@ -1,0 +1,44 @@
+:host {
+  position: fixed;
+  right: 14px;
+  bottom: 54px;
+  z-index: 940;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  pointer-events: none;
+}
+.speech {
+  width: 230px;
+  padding: 10px;
+  border: 3px solid #000000;
+  background: #ffffcc;
+  box-shadow: 5px 5px 0 #000000;
+  color: #000000;
+  font:
+    bold 13px/1.35 'Comic Sans MS',
+    cursive;
+  pointer-events: auto;
+}
+.buttons {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+retro-sprite {
+  filter: drop-shadow(3px 3px 0 #000000);
+  animation: wiggle 2s steps(6) infinite alternate;
+}
+@keyframes wiggle {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  retro-sprite {
+    animation: none;
+  }
+}

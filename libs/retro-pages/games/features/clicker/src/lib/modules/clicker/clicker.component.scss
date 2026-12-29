@@ -1,0 +1,54 @@
+:host {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border: 10px ridge #00ccff;
+  background: #ffffcc;
+}
+.bank {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+.total {
+  color: #cc0000;
+  font:
+    26px/1.1 Impact,
+    sans-serif;
+}
+.big {
+  padding: 16px;
+  border: 8px outset #ff99ff;
+  background: #ff66ff;
+  cursor: pointer;
+}
+.big:active {
+  border-style: inset;
+  transform: scale(0.95);
+}
+.helpers {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 34px 136px 1fr;
+  align-items: center;
+  gap: 6px;
+  width: 222px;
+  text-align: left;
+}
+small {
+  display: block;
+  font-weight: normal;
+}
+.price {
+  color: #006600;
+  text-align: right;
+}

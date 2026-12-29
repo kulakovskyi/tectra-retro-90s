@@ -1,0 +1,73 @@
+.tools {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 20px 8px 8px;
+  border: 4px outset #ffffff;
+  background: #c0c0c0;
+}
+canvas {
+  display: block;
+  width: 100%;
+  border: 8px inset #ffffff;
+  background: #ffffff;
+  cursor: crosshair;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  padding: 4px;
+  background: #c0c0c0;
+}
+.palette button {
+  height: 30px;
+  padding: 0;
+  border: 3px outset #ffffff;
+  cursor: pointer;
+}
+.palette button[aria-pressed='true'],
+.stamps button[aria-pressed='true'] {
+  border: 4px dashed #ff0000;
+}
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  background: #ffff00;
+}
+.stamps button {
+  padding: 4px;
+  border: 4px outset #ffffff;
+  background: #ff99ff;
+  cursor: pointer;
+}
+.center button {
+  margin: 0 3px;
+}
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.wall > p {
+  grid-column: 1 / -1;
+}
+figure {
+  margin: 0;
+  text-align: center;
+}
+img {
+  display: block;
+  width: 100%;
+  border: 9px ridge #ffcc00;
+  image-rendering: pixelated;
+}
+figcaption {
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: bold;
+}

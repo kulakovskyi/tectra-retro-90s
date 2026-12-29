@@ -1,0 +1,24 @@
+<div class="egg">
+  <div class="screen">
+    <retro-sprite name="cat" [scale]="9" [class.asleep]="ran()" [class.happy]="action() === 'fun'" />
+    <div class="says" aria-live="polite">{{ mood() }}</div>
+  </div>
+  <div class="name">MITTENS-GOTCHI, {{ pet().age }} ticks old</div>
+  @for (need of needs; track need.id) {
+    <div class="need">
+      {{ need.label }}
+      <tx-progress-bar [ariaLabel]="need.label" [value]="pet()[need.id]" [color]="need.color" />
+    </div>
+  }
+  <div class="buttons">
+    @if (ran()) {
+      <button txButton severity="danger" (click)="lure()">Lure back with sausage</button>
+    } @else {
+      @for (need of needs; track need.id) {
+        <button txButton [severity]="need.severity" (click)="care(need.id)">
+          {{ need.button }}
+        </button>
+      }
+    }
+  </div>
+</div>

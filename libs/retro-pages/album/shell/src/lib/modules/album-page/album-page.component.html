@@ -1,0 +1,10 @@
+<h2><retro-sprite name="camera" /> PHOTO ALBUM <retro-sprite name="camera" /></h2>
+<p class="center"><b>Scanned at Dave’s house. Quality: INSANE (120×80)!</b></p>
+<tx-carousel ariaLabel="Photo album" [value]="photos" [circular]="true" [(page)]="page">
+  <ng-template txCarouselItem let-photo let-index="index">
+    <figure>
+      <retro-slow-photo [scene]="photo.scene" [label]="photo.title" [active]="index === page()" />
+      <figcaption>{{ photo.title }}</figcaption>
+    </figure>
+  </ng-template>
+</tx-carousel>

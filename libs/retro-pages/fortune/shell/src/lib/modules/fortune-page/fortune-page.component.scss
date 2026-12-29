@@ -1,0 +1,50 @@
+.magic {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 18px 26px;
+  border: 10px ridge #9900ff;
+  background: radial-gradient(circle at 20% 50%, #ff00ff, #220044 60%);
+  color: #ffff00;
+  font-weight: bold;
+}
+.magic > div {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+}
+.answer {
+  min-height: 92px;
+  margin: 14px 0;
+  padding: 12px;
+  border: 6px double #ffff00;
+  background: #330066;
+  color: #00ffff;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+.shake {
+  animation: shake 0.4s steps(2) infinite;
+}
+.nick {
+  padding: 0 12px 6px;
+  border: 8px groove #00ff00;
+  background: #ff99ff;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+@keyframes shake {
+  50% {
+    transform: translateX(8px) rotate(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    animation: none;
+  }
+}

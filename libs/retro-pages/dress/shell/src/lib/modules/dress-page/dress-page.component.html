@@ -1,0 +1,40 @@
+<h2>DRESS KEVIN</h2>
+<p class="center"><b>School photo is in 5 minutes. HELP.</b></p>
+<div class="room">
+  <div class="mirror">
+    <canvas #canvas width="32" height="44" role="img" [attr.aria-label]="describe()"></canvas>
+  </div>
+  <div class="closet">
+    @for (slot of slots; track slot.id) {
+      <div class="row">
+        <button
+          txButton
+          severity="info"
+          size="small"
+          [attr.aria-label]="'Previous ' + slot.label"
+          (click)="change(slot.id, -1)"
+        >
+          ◄
+        </button>
+        <div>
+          <small>{{ slot.label }}</small>{{ wearing(slot.id) }}
+        </div>
+        <button
+          txButton
+          severity="info"
+          size="small"
+          [attr.aria-label]="'Next ' + slot.label"
+          (click)="change(slot.id, 1)"
+        >
+          ►
+        </button>
+      </div>
+    }
+    <button txButton severity="help" (click)="shuffle()">DRESS IN THE DARK</button>
+    <button txButton severity="danger" size="large" (click)="judge()">ASK MITTENS</button>
+  </div>
+</div>
+<div class="verdict" aria-live="polite">
+  <tx-rating ariaLabel="Rating from Mittens" size="large" [readonly]="true" [ngModel]="stars()" />
+  {{ stars() ? verdicts[stars() - 1] : 'The jury is licking its paw.' }}
+</div>

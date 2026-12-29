@@ -1,0 +1,37 @@
+.window {
+  position: fixed;
+  z-index: 5000;
+  width: 270px;
+  border: 4px outset #ffffff;
+  background: #c0c0c0;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 6px;
+  background: linear-gradient(90deg, #ff0000, #000000);
+  color: #ffffff;
+  font:
+    bold 13px Tahoma,
+    sans-serif;
+}
+button {
+  width: 20px;
+  padding: 0;
+  border: 2px outset #ffffff;
+  background: #c0c0c0;
+  cursor: pointer;
+  line-height: 1;
+}
+.body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 90px;
+  padding: 10px;
+  color: #ff0000;
+  font:
+    22px/1.1 Impact,
+    sans-serif;
+}

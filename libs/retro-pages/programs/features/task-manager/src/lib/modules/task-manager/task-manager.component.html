@@ -1,0 +1,13 @@
+<retro-window title="Task Manager" [width]="360" (closed)="closed.emit()">
+  <p>Turn things off here if your PC or your parents complain.</p>
+  @for (task of tasks; track task.name) {
+    <div class="task">
+      <span>{{ task.name }}</span>
+      <span>{{ task.state() ? task.load : '0%' }}</span>
+      <tx-toggle-switch [ariaLabel]="task.name" [ngModel]="task.state()" (ngModelChange)="task.state.set($event)" />
+    </div>
+  }
+  <div class="task total">
+    <span>TOTAL CPU</span><span>{{ total() }}%</span><span></span>
+  </div>
+</retro-window>

@@ -1,0 +1,6 @@
+@for (sticker of vacancies; track $index) {
+  <div [style.background]="sticker.color" [style.rotate.deg]="sticker.tilt">
+    <retro-sprite [name]="sticker.sprite" [scale]="4" />
+    {{ sticker.text }}
+  </div>
+}

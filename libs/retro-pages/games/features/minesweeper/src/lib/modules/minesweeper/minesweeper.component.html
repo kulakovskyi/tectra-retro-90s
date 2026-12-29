@@ -1,0 +1,25 @@
+<div class="panel">
+  <span class="led" aria-label="Flags left">{{ pad(left()) }}</span>
+  <button type="button" class="face" aria-label="New game" (click)="restart()">
+    {{ faces[state()] }}
+  </button>
+  <span class="led" aria-label="Seconds">{{ pad(seconds()) }}</span>
+</div>
+<div class="field" (contextmenu)="$event.preventDefault(); $event.stopPropagation()">
+  @for (cell of cells(); track $index) {
+    <button
+      type="button"
+      class="cell"
+      [class.open]="cell.open"
+      [class.boom]="cell.open && cell.mine"
+      [attr.data-near]="cell.open ? cell.near : null"
+      [attr.aria-label]="label(cell, $index)"
+      (click)="reveal($index)"
+      (contextmenu)="flag($index)"
+      (keydown.f)="flag($index)"
+    >
+      {{ symbol(cell) }}
+    </button>
+  }
+</div>
+<p aria-live="polite">{{ messages[state()] }}</p>

@@ -1,0 +1,57 @@
+.logo {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin: 14px 0 6px;
+  font:
+    68px/1 'Times New Roman',
+    serif;
+  font-weight: bold;
+  text-shadow: 3px 3px 0 #808080;
+}
+form {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 6px;
+}
+.busy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 50px 0;
+  font-weight: bold;
+}
+.stats {
+  padding: 4px 8px;
+  background: #3366cc;
+  color: #ffffff;
+  font-size: 13px;
+}
+.hit {
+  margin-bottom: 14px;
+}
+.hit button,
+.directory button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0000ee;
+  cursor: pointer;
+  font:
+    bold 19px 'Times New Roman',
+    serif;
+  text-align: left;
+  text-decoration: underline;
+}
+.hit small {
+  color: #006600;
+}
+.directory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  padding: 0 12px;
+}
